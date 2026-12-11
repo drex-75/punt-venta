@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  
+}
+
+model Role {
+  id          Int     @id @default(autoincrement())
+  name        String
+  description String?
+  active      Boolean @default(true)
+  users       User[]
+  @@map("roles")
+}
+
+model User {
+  id        Int     @id @default(autoincrement())
+  roleId    Int
+  role      Role    @relation(fields: [roleId], references: [id])
+  name      String
+  lastName  String
+  email     String  @unique
+  password  String
+  sales     Sale[]
+  @@map("users")
+}
+
+model Category {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String?
+  products    Product[]
+  @@map("categories")
+}
+
+model Product {
+  id            Int          @id @default(autoincrement())
+  categoryId    Int
+  category      Category     @relation(fields: [categoryId], references: [id])
+  name          String
+  description   String?
+  purchasePrice Decimal      @db.Decimal(10, 2)
+  sellPrice     Decimal      @db.Decimal(10, 2)
+  stock         Int          @default(0)
+  active        Boolean      @default(true)
+  saleDetails   SaleDetail[]
+  @@map("products")
+}
+
+model Client {
+  id       Int       @id @default(autoincrement())
+  name     String
+  lastName String
+  phone    String?
+  layaways Layaway[]
+  @@map("clients")
+}
+
+model Sale {
+  id            Int          @id @default(autoincrement())
+  userId        Int
+  user          User         @relation(fields: [userId], references: [id])
+  date          DateTime     @default(now())
+  subtotal      Decimal      @db.Decimal(10, 2)
+  discount      Decimal      @default(0) @db.Decimal(10, 2)
+  total         Decimal      @db.Decimal(10, 2)
+  paymentMethod String
+  state         String       @default("completed") // completed | layaway | cancelled
+  details       SaleDetail[]
+  layaway       Layaway?
+  @@map("sales")
+}
+
+model SaleDetail {
+  id        Int     @id @default(autoincrement())
+  saleId    Int
+  sale      Sale    @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  unitPrice Decimal @db.Decimal(10, 2)
+  subtotal  Decimal @db.Decimal(10, 2)
+  @@map("sale_details")
+}
+
+model Layaway {
+  id                 Int       @id @default(autoincrement())
+  saleId             Int       @unique
+  sale               Sale      @relation(fields: [saleId], references: [id])
+  clientId           Int
+  client             Client    @relation(fields: [clientId], references: [id])
+  createdAt          DateTime  @default(now())
+  deadline           DateTime?
+  outstandingBalance Decimal   @db.Decimal(10, 2)
+  state              String    @default("pending") // pending | paid | cancelled
+  payments           Payment[]
+  @@map("layaways")
+}
+
+model Payment {
+  id            Int      @id @default(autoincrement())
+  layawayId     Int
+  layaway       Layaway  @relation(fields: [layawayId], references: [id])
+  date          DateTime @default(now())
+  amount        Decimal  @db.Decimal(10, 2)
+  paymentMethod String
+  @@map("payments")
+}
