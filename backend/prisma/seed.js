@@ -14,7 +14,7 @@ async function main() {
     });
   }
 
-  const hash = await bcrypt.hash("12345", 10);
+  const hash = await bcrypt.hash("12345678", 10);
 
   await prisma.user.upsert({
     where: { email: "admin@punto.com" },
