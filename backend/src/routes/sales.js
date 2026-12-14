@@ -95,13 +95,74 @@ router.post("/", requireAuth, async (req, res) => {
 });
 
 // Listar ventas recientes
+// Historial de ventas con filtros por fecha y estado, más resumen para el corte
+const listSchema = z.object({
+  from: z.string().datetime().optional(),
+  to: z.string().datetime().optional(),
+  state: z.enum(["completed", "layaway", "cancelled"]).optional(),
+});
+
+const r2 = (n) => Math.round(n * 100) / 100;
+
 router.get("/", requireAuth, async (req, res) => {
+  const parsed = listSchema.safeParse(req.query);
+  if (!parsed.success) return res.status(400).json({ error: "Filtros inválidos" });
+
+  const { from, to, state } = parsed.data;
+  const where = {};
+  if (from || to) {
+    where.date = {};
+    if (from) where.date.gte = new Date(from);
+    if (to) where.date.lte = new Date(to);
+  }
+  if (state) where.state = state;
+
   const sales = await prisma.sale.findMany({
+    where,
     orderBy: { date: "desc" },
-    take: 50,
-    include: { details: true },
+    take: 300,
+    include: {
+      details: { include: { product: { select: { name: true } } } },
+      user: { select: { name: true, lastName: true } },
+      layaway: { select: { id: true, state: true, outstandingBalance: true } },
+    },
   });
-  res.json(sales);
+
+  // Directas completadas: lo que entró a caja. Apartados: lo que sigue pendiente.
+  let completedCount = 0;
+  let completedTotal = 0;
+  let layawayCount = 0;
+  let layawayTotal = 0;
+  let cancelledCount = 0;
+  const byMethod = {};
+
+  for (const s of sales) {
+    const t = Number(s.total);
+    if (s.state === "completed") {
+      completedCount++;
+      completedTotal += t;
+      byMethod[s.paymentMethod] = (byMethod[s.paymentMethod] || 0) + t;
+    } else if (s.state === "layaway") {
+      layawayCount++;
+      layawayTotal += t;
+    } else if (s.state === "cancelled") {
+      cancelledCount++;
+    }
+  }
+
+  for (const key of Object.keys(byMethod)) byMethod[key] = r2(byMethod[key]);
+
+  res.json({
+    sales,
+    summary: {
+      completedCount,
+      completedTotal: r2(completedTotal),
+      byMethod,
+      layawayCount,
+      layawayTotal: r2(layawayTotal),
+      cancelledCount,
+    },
+  });
 });
 
 export default router;

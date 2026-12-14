@@ -123,6 +123,8 @@ export default function POS() {
             <Link to="/catalogo" className="text-sm underline">Catálogo</Link>
             )}
             </Link>
+
+            <Link to="/ventas" className="text-sm underline">Ventas</Link>
           <span className="text-sm text-gray-600">{user.name} ({user.role})</span>
           <button onClick={logout} className="text-sm bg-black text-white px-3 py-1 rounded">
             Cerrar sesión
