@@ -2,10 +2,10 @@ import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth } from "../middleware/auth.js";
+import { inStore } from "../lib/scope.js";
 
 const router = Router();
 
-// Evita errores de punto flotante (0.1 + 0.2)
 const round2 = (n) => Math.round(n * 100) / 100;
 
 const layawaySchema = z.object({
@@ -14,12 +14,7 @@ const layawaySchema = z.object({
   discount: z.coerce.number().nonnegative().default(0),
   paymentMethod: z.enum(["efectivo", "tarjeta", "transferencia"]).default("efectivo"),
   items: z
-    .array(
-      z.object({
-        productId: z.number().int(),
-        quantity: z.number().int().positive(),
-      })
-    )
+    .array(z.object({ productId: z.number().int(), quantity: z.number().int().positive() }))
     .min(1),
 });
 
@@ -34,17 +29,15 @@ const layawayInclude = {
   sale: { include: { details: true } },
 };
 
-// Listar apartados (pendientes por defecto)
 router.get("/", requireAuth, async (req, res) => {
   const layaways = await prisma.layaway.findMany({
-    where: { state: "pending" },
+    where: { state: "pending", ...inStore(req) },
     include: layawayInclude,
     orderBy: { createdAt: "desc" },
   });
   res.json(layaways);
 });
 
-// Crear apartado: reserva el stock
 router.post("/", requireAuth, async (req, res) => {
   const parsed = layawaySchema.safeParse(req.body);
   if (!parsed.success) {
@@ -55,15 +48,15 @@ router.post("/", requireAuth, async (req, res) => {
 
   try {
     const layaway = await prisma.$transaction(async (tx) => {
-      const client = await tx.client.findUnique({ where: { id: clientId } });
-      if (!client) throw new Error("El cliente no existe");
+      const client = await tx.client.findFirst({ where: { id: clientId, ...inStore(req) } });
+      if (!client) throw new Error("El cliente no existe en tu puesto");
 
       const productIds = items.map((i) => i.productId);
       const products = await tx.product.findMany({
-        where: { id: { in: productIds }, active: true },
+        where: { id: { in: productIds }, active: true, ...inStore(req) },
       });
       if (products.length !== productIds.length) {
-        throw new Error("Algún producto no existe o está inactivo");
+        throw new Error("Algún producto no existe, está inactivo o es de otro puesto");
       }
 
       let subtotal = 0;
@@ -84,6 +77,7 @@ router.post("/", requireAuth, async (req, res) => {
 
       const sale = await tx.sale.create({
         data: {
+          storeId: req.user.storeId,
           userId: req.user.id,
           subtotal,
           discount,
@@ -94,7 +88,6 @@ router.post("/", requireAuth, async (req, res) => {
         },
       });
 
-      // Reservar inventario
       for (const item of items) {
         await tx.product.update({
           where: { id: item.productId },
@@ -104,6 +97,7 @@ router.post("/", requireAuth, async (req, res) => {
 
       return tx.layaway.create({
         data: {
+          storeId: req.user.storeId,
           saleId: sale.id,
           clientId,
           deadline: deadline ? new Date(deadline) : null,
@@ -120,7 +114,6 @@ router.post("/", requireAuth, async (req, res) => {
   }
 });
 
-// Registrar abono
 router.post("/:id/payments", requireAuth, async (req, res) => {
   const parsed = paymentSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Datos inválidos" });
@@ -130,7 +123,7 @@ router.post("/:id/payments", requireAuth, async (req, res) => {
 
   try {
     const layaway = await prisma.$transaction(async (tx) => {
-      const current = await tx.layaway.findUnique({ where: { id } });
+      const current = await tx.layaway.findFirst({ where: { id, ...inStore(req) } });
       if (!current) throw new Error("El apartado no existe");
       if (current.state !== "pending") throw new Error("El apartado ya no está pendiente");
 
@@ -139,9 +132,7 @@ router.post("/:id/payments", requireAuth, async (req, res) => {
         throw new Error(`El abono excede el saldo pendiente (${balance})`);
       }
 
-      await tx.payment.create({
-        data: { layawayId: id, amount, paymentMethod },
-      });
+      await tx.payment.create({ data: { layawayId: id, amount, paymentMethod } });
 
       const newBalance = round2(balance - amount);
       const paid = newBalance === 0;
@@ -152,10 +143,7 @@ router.post("/:id/payments", requireAuth, async (req, res) => {
       });
 
       if (paid) {
-        await tx.sale.update({
-          where: { id: current.saleId },
-          data: { state: "completed" },
-        });
+        await tx.sale.update({ where: { id: current.saleId }, data: { state: "completed" } });
       }
 
       return tx.layaway.findUnique({ where: { id }, include: layawayInclude });
@@ -167,14 +155,13 @@ router.post("/:id/payments", requireAuth, async (req, res) => {
   }
 });
 
-// Cancelar apartado: regresa el stock
 router.post("/:id/cancel", requireAuth, async (req, res) => {
   const id = Number(req.params.id);
 
   try {
     const layaway = await prisma.$transaction(async (tx) => {
-      const current = await tx.layaway.findUnique({
-        where: { id },
+      const current = await tx.layaway.findFirst({
+        where: { id, ...inStore(req) },
         include: { sale: { include: { details: true } } },
       });
       if (!current) throw new Error("El apartado no existe");

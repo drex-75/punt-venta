@@ -18,6 +18,11 @@ export { Prisma }
 export * as $Enums from './enums.ts'
 export * from './enums.ts';
 /**
+ * Model Store
+ * 
+ */
+export type Store = Prisma.StoreModel
+/**
  * Model Role
  * 
  */

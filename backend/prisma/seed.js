@@ -1,34 +1,70 @@
 import "dotenv/config";
 import bcrypt from "bcrypt";
-import { PrismaClient } from "../generated/prisma/client.js";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "../generated/prisma/client.js";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
 
+if (!prisma.role) {
+  throw new Error("El cliente de Prisma no tiene el modelo 'role'. Revisa el import de PrismaClient.");
+}
+
+const puestos = [
+  {
+    storeName: "Puesto 1",
+    email: "encargado1@punto.com",
+    name: "Encargado",
+    lastName: "Puesto 1",
+    password: process.env.SEED_PASSWORD_1,
+  },
+  {
+    storeName: "Puesto 2",
+    email: "encargado2@punto.com",
+    name: "Encargado",
+    lastName: "Puesto 2",
+    password: process.env.SEED_PASSWORD_2,
+  },
+];
+
 async function main() {
+  if (puestos.some((p) => !p.password)) {
+    throw new Error("Define SEED_PASSWORD_1 y SEED_PASSWORD_2 en backend/.env");
+  }
+
   let adminRole = await prisma.role.findFirst({ where: { name: "admin" } });
   if (!adminRole) {
     adminRole = await prisma.role.create({
-      data: { name: "admin", description: "Administrador" },
+      data: { name: "admin", description: "Encargado del puesto" },
     });
   }
 
-  const hash = await bcrypt.hash("12345678", 10);
+  const cajeroRole = await prisma.role.findFirst({ where: { name: "cajero" } });
+  if (!cajeroRole) {
+    await prisma.role.create({ data: { name: "cajero", description: "Vende y consulta" } });
+  }
 
-  await prisma.user.upsert({
-    where: { email: "admin@punto.com" },
-    update: { password: hash },
-    create: {
-      name: "Admin",
-      lastName: "Principal",
-      email: "admin@punto.com",
-      password: hash,
-      roleId: adminRole.id,
-    },
-  });
+  for (const p of puestos) {
+    let store = await prisma.store.findFirst({ where: { name: p.storeName } });
+    if (!store) store = await prisma.store.create({ data: { name: p.storeName } });
 
-  console.log("Seed listo");
+    const hash = await bcrypt.hash(p.password, 10);
+
+    await prisma.user.upsert({
+      where: { email: p.email },
+      update: { password: hash, storeId: store.id, roleId: adminRole.id, active: true },
+      create: {
+        name: p.name,
+        lastName: p.lastName,
+        email: p.email,
+        password: hash,
+        roleId: adminRole.id,
+        storeId: store.id,
+      },
+    });
+
+    console.log(`Listo: ${p.storeName} (${p.email})`);
+  }
 }
 
 main()

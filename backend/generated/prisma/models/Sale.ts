@@ -28,6 +28,7 @@ export type AggregateSale = {
 
 export type SaleAvgAggregateOutputType = {
   id: number | null
+  storeId: number | null
   userId: number | null
   subtotal: runtime.Decimal | null
   discount: runtime.Decimal | null
@@ -36,6 +37,7 @@ export type SaleAvgAggregateOutputType = {
 
 export type SaleSumAggregateOutputType = {
   id: number | null
+  storeId: number | null
   userId: number | null
   subtotal: runtime.Decimal | null
   discount: runtime.Decimal | null
@@ -44,6 +46,7 @@ export type SaleSumAggregateOutputType = {
 
 export type SaleMinAggregateOutputType = {
   id: number | null
+  storeId: number | null
   userId: number | null
   date: Date | null
   subtotal: runtime.Decimal | null
@@ -55,6 +58,7 @@ export type SaleMinAggregateOutputType = {
 
 export type SaleMaxAggregateOutputType = {
   id: number | null
+  storeId: number | null
   userId: number | null
   date: Date | null
   subtotal: runtime.Decimal | null
@@ -66,6 +70,7 @@ export type SaleMaxAggregateOutputType = {
 
 export type SaleCountAggregateOutputType = {
   id: number
+  storeId: number
   userId: number
   date: number
   subtotal: number
@@ -79,6 +84,7 @@ export type SaleCountAggregateOutputType = {
 
 export type SaleAvgAggregateInputType = {
   id?: true
+  storeId?: true
   userId?: true
   subtotal?: true
   discount?: true
@@ -87,6 +93,7 @@ export type SaleAvgAggregateInputType = {
 
 export type SaleSumAggregateInputType = {
   id?: true
+  storeId?: true
   userId?: true
   subtotal?: true
   discount?: true
@@ -95,6 +102,7 @@ export type SaleSumAggregateInputType = {
 
 export type SaleMinAggregateInputType = {
   id?: true
+  storeId?: true
   userId?: true
   date?: true
   subtotal?: true
@@ -106,6 +114,7 @@ export type SaleMinAggregateInputType = {
 
 export type SaleMaxAggregateInputType = {
   id?: true
+  storeId?: true
   userId?: true
   date?: true
   subtotal?: true
@@ -117,6 +126,7 @@ export type SaleMaxAggregateInputType = {
 
 export type SaleCountAggregateInputType = {
   id?: true
+  storeId?: true
   userId?: true
   date?: true
   subtotal?: true
@@ -215,6 +225,7 @@ export type SaleGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type SaleGroupByOutputType = {
   id: number
+  storeId: number
   userId: number
   date: Date
   subtotal: runtime.Decimal
@@ -249,6 +260,7 @@ export type SaleWhereInput = {
   OR?: Prisma.SaleWhereInput[]
   NOT?: Prisma.SaleWhereInput | Prisma.SaleWhereInput[]
   id?: Prisma.IntFilter<"Sale"> | number
+  storeId?: Prisma.IntFilter<"Sale"> | number
   userId?: Prisma.IntFilter<"Sale"> | number
   date?: Prisma.DateTimeFilter<"Sale"> | Date | string
   subtotal?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -256,6 +268,7 @@ export type SaleWhereInput = {
   total?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: Prisma.StringFilter<"Sale"> | string
   state?: Prisma.StringFilter<"Sale"> | string
+  store?: Prisma.XOR<Prisma.StoreScalarRelationFilter, Prisma.StoreWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   details?: Prisma.SaleDetailListRelationFilter
   layaway?: Prisma.XOR<Prisma.LayawayNullableScalarRelationFilter, Prisma.LayawayWhereInput> | null
@@ -263,6 +276,7 @@ export type SaleWhereInput = {
 
 export type SaleOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
@@ -270,6 +284,7 @@ export type SaleOrderByWithRelationInput = {
   total?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   state?: Prisma.SortOrder
+  store?: Prisma.StoreOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
   details?: Prisma.SaleDetailOrderByRelationAggregateInput
   layaway?: Prisma.LayawayOrderByWithRelationInput
@@ -280,6 +295,7 @@ export type SaleWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.SaleWhereInput | Prisma.SaleWhereInput[]
   OR?: Prisma.SaleWhereInput[]
   NOT?: Prisma.SaleWhereInput | Prisma.SaleWhereInput[]
+  storeId?: Prisma.IntFilter<"Sale"> | number
   userId?: Prisma.IntFilter<"Sale"> | number
   date?: Prisma.DateTimeFilter<"Sale"> | Date | string
   subtotal?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -287,6 +303,7 @@ export type SaleWhereUniqueInput = Prisma.AtLeast<{
   total?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: Prisma.StringFilter<"Sale"> | string
   state?: Prisma.StringFilter<"Sale"> | string
+  store?: Prisma.XOR<Prisma.StoreScalarRelationFilter, Prisma.StoreWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   details?: Prisma.SaleDetailListRelationFilter
   layaway?: Prisma.XOR<Prisma.LayawayNullableScalarRelationFilter, Prisma.LayawayWhereInput> | null
@@ -294,6 +311,7 @@ export type SaleWhereUniqueInput = Prisma.AtLeast<{
 
 export type SaleOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
@@ -313,6 +331,7 @@ export type SaleScalarWhereWithAggregatesInput = {
   OR?: Prisma.SaleScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SaleScalarWhereWithAggregatesInput | Prisma.SaleScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Sale"> | number
+  storeId?: Prisma.IntWithAggregatesFilter<"Sale"> | number
   userId?: Prisma.IntWithAggregatesFilter<"Sale"> | number
   date?: Prisma.DateTimeWithAggregatesFilter<"Sale"> | Date | string
   subtotal?: Prisma.DecimalWithAggregatesFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -329,6 +348,7 @@ export type SaleCreateInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod: string
   state?: string
+  store: Prisma.StoreCreateNestedOneWithoutSalesInput
   user: Prisma.UserCreateNestedOneWithoutSalesInput
   details?: Prisma.SaleDetailCreateNestedManyWithoutSaleInput
   layaway?: Prisma.LayawayCreateNestedOneWithoutSaleInput
@@ -336,6 +356,7 @@ export type SaleCreateInput = {
 
 export type SaleUncheckedCreateInput = {
   id?: number
+  storeId: number
   userId: number
   date?: Date | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -354,6 +375,7 @@ export type SaleUpdateInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.StringFieldUpdateOperationsInput | string
+  store?: Prisma.StoreUpdateOneRequiredWithoutSalesNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutSalesNestedInput
   details?: Prisma.SaleDetailUpdateManyWithoutSaleNestedInput
   layaway?: Prisma.LayawayUpdateOneWithoutSaleNestedInput
@@ -361,6 +383,7 @@ export type SaleUpdateInput = {
 
 export type SaleUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  storeId?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -374,6 +397,7 @@ export type SaleUncheckedUpdateInput = {
 
 export type SaleCreateManyInput = {
   id?: number
+  storeId: number
   userId: number
   date?: Date | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -394,6 +418,7 @@ export type SaleUpdateManyMutationInput = {
 
 export type SaleUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  storeId?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -415,6 +440,7 @@ export type SaleOrderByRelationAggregateInput = {
 
 export type SaleCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
@@ -426,6 +452,7 @@ export type SaleCountOrderByAggregateInput = {
 
 export type SaleAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
@@ -434,6 +461,7 @@ export type SaleAvgOrderByAggregateInput = {
 
 export type SaleMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
@@ -445,6 +473,7 @@ export type SaleMaxOrderByAggregateInput = {
 
 export type SaleMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
@@ -456,6 +485,7 @@ export type SaleMinOrderByAggregateInput = {
 
 export type SaleSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
@@ -465,6 +495,48 @@ export type SaleSumOrderByAggregateInput = {
 export type SaleScalarRelationFilter = {
   is?: Prisma.SaleWhereInput
   isNot?: Prisma.SaleWhereInput
+}
+
+export type SaleCreateNestedManyWithoutStoreInput = {
+  create?: Prisma.XOR<Prisma.SaleCreateWithoutStoreInput, Prisma.SaleUncheckedCreateWithoutStoreInput> | Prisma.SaleCreateWithoutStoreInput[] | Prisma.SaleUncheckedCreateWithoutStoreInput[]
+  connectOrCreate?: Prisma.SaleCreateOrConnectWithoutStoreInput | Prisma.SaleCreateOrConnectWithoutStoreInput[]
+  createMany?: Prisma.SaleCreateManyStoreInputEnvelope
+  connect?: Prisma.SaleWhereUniqueInput | Prisma.SaleWhereUniqueInput[]
+}
+
+export type SaleUncheckedCreateNestedManyWithoutStoreInput = {
+  create?: Prisma.XOR<Prisma.SaleCreateWithoutStoreInput, Prisma.SaleUncheckedCreateWithoutStoreInput> | Prisma.SaleCreateWithoutStoreInput[] | Prisma.SaleUncheckedCreateWithoutStoreInput[]
+  connectOrCreate?: Prisma.SaleCreateOrConnectWithoutStoreInput | Prisma.SaleCreateOrConnectWithoutStoreInput[]
+  createMany?: Prisma.SaleCreateManyStoreInputEnvelope
+  connect?: Prisma.SaleWhereUniqueInput | Prisma.SaleWhereUniqueInput[]
+}
+
+export type SaleUpdateManyWithoutStoreNestedInput = {
+  create?: Prisma.XOR<Prisma.SaleCreateWithoutStoreInput, Prisma.SaleUncheckedCreateWithoutStoreInput> | Prisma.SaleCreateWithoutStoreInput[] | Prisma.SaleUncheckedCreateWithoutStoreInput[]
+  connectOrCreate?: Prisma.SaleCreateOrConnectWithoutStoreInput | Prisma.SaleCreateOrConnectWithoutStoreInput[]
+  upsert?: Prisma.SaleUpsertWithWhereUniqueWithoutStoreInput | Prisma.SaleUpsertWithWhereUniqueWithoutStoreInput[]
+  createMany?: Prisma.SaleCreateManyStoreInputEnvelope
+  set?: Prisma.SaleWhereUniqueInput | Prisma.SaleWhereUniqueInput[]
+  disconnect?: Prisma.SaleWhereUniqueInput | Prisma.SaleWhereUniqueInput[]
+  delete?: Prisma.SaleWhereUniqueInput | Prisma.SaleWhereUniqueInput[]
+  connect?: Prisma.SaleWhereUniqueInput | Prisma.SaleWhereUniqueInput[]
+  update?: Prisma.SaleUpdateWithWhereUniqueWithoutStoreInput | Prisma.SaleUpdateWithWhereUniqueWithoutStoreInput[]
+  updateMany?: Prisma.SaleUpdateManyWithWhereWithoutStoreInput | Prisma.SaleUpdateManyWithWhereWithoutStoreInput[]
+  deleteMany?: Prisma.SaleScalarWhereInput | Prisma.SaleScalarWhereInput[]
+}
+
+export type SaleUncheckedUpdateManyWithoutStoreNestedInput = {
+  create?: Prisma.XOR<Prisma.SaleCreateWithoutStoreInput, Prisma.SaleUncheckedCreateWithoutStoreInput> | Prisma.SaleCreateWithoutStoreInput[] | Prisma.SaleUncheckedCreateWithoutStoreInput[]
+  connectOrCreate?: Prisma.SaleCreateOrConnectWithoutStoreInput | Prisma.SaleCreateOrConnectWithoutStoreInput[]
+  upsert?: Prisma.SaleUpsertWithWhereUniqueWithoutStoreInput | Prisma.SaleUpsertWithWhereUniqueWithoutStoreInput[]
+  createMany?: Prisma.SaleCreateManyStoreInputEnvelope
+  set?: Prisma.SaleWhereUniqueInput | Prisma.SaleWhereUniqueInput[]
+  disconnect?: Prisma.SaleWhereUniqueInput | Prisma.SaleWhereUniqueInput[]
+  delete?: Prisma.SaleWhereUniqueInput | Prisma.SaleWhereUniqueInput[]
+  connect?: Prisma.SaleWhereUniqueInput | Prisma.SaleWhereUniqueInput[]
+  update?: Prisma.SaleUpdateWithWhereUniqueWithoutStoreInput | Prisma.SaleUpdateWithWhereUniqueWithoutStoreInput[]
+  updateMany?: Prisma.SaleUpdateManyWithWhereWithoutStoreInput | Prisma.SaleUpdateManyWithWhereWithoutStoreInput[]
+  deleteMany?: Prisma.SaleScalarWhereInput | Prisma.SaleScalarWhereInput[]
 }
 
 export type SaleCreateNestedManyWithoutUserInput = {
@@ -509,10 +581,6 @@ export type SaleUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.SaleScalarWhereInput | Prisma.SaleScalarWhereInput[]
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
-}
-
 export type SaleCreateNestedOneWithoutDetailsInput = {
   create?: Prisma.XOR<Prisma.SaleCreateWithoutDetailsInput, Prisma.SaleUncheckedCreateWithoutDetailsInput>
   connectOrCreate?: Prisma.SaleCreateOrConnectWithoutDetailsInput
@@ -541,6 +609,72 @@ export type SaleUpdateOneRequiredWithoutLayawayNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SaleUpdateToOneWithWhereWithoutLayawayInput, Prisma.SaleUpdateWithoutLayawayInput>, Prisma.SaleUncheckedUpdateWithoutLayawayInput>
 }
 
+export type SaleCreateWithoutStoreInput = {
+  date?: Date | string
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentMethod: string
+  state?: string
+  user: Prisma.UserCreateNestedOneWithoutSalesInput
+  details?: Prisma.SaleDetailCreateNestedManyWithoutSaleInput
+  layaway?: Prisma.LayawayCreateNestedOneWithoutSaleInput
+}
+
+export type SaleUncheckedCreateWithoutStoreInput = {
+  id?: number
+  userId: number
+  date?: Date | string
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentMethod: string
+  state?: string
+  details?: Prisma.SaleDetailUncheckedCreateNestedManyWithoutSaleInput
+  layaway?: Prisma.LayawayUncheckedCreateNestedOneWithoutSaleInput
+}
+
+export type SaleCreateOrConnectWithoutStoreInput = {
+  where: Prisma.SaleWhereUniqueInput
+  create: Prisma.XOR<Prisma.SaleCreateWithoutStoreInput, Prisma.SaleUncheckedCreateWithoutStoreInput>
+}
+
+export type SaleCreateManyStoreInputEnvelope = {
+  data: Prisma.SaleCreateManyStoreInput | Prisma.SaleCreateManyStoreInput[]
+  skipDuplicates?: boolean
+}
+
+export type SaleUpsertWithWhereUniqueWithoutStoreInput = {
+  where: Prisma.SaleWhereUniqueInput
+  update: Prisma.XOR<Prisma.SaleUpdateWithoutStoreInput, Prisma.SaleUncheckedUpdateWithoutStoreInput>
+  create: Prisma.XOR<Prisma.SaleCreateWithoutStoreInput, Prisma.SaleUncheckedCreateWithoutStoreInput>
+}
+
+export type SaleUpdateWithWhereUniqueWithoutStoreInput = {
+  where: Prisma.SaleWhereUniqueInput
+  data: Prisma.XOR<Prisma.SaleUpdateWithoutStoreInput, Prisma.SaleUncheckedUpdateWithoutStoreInput>
+}
+
+export type SaleUpdateManyWithWhereWithoutStoreInput = {
+  where: Prisma.SaleScalarWhereInput
+  data: Prisma.XOR<Prisma.SaleUpdateManyMutationInput, Prisma.SaleUncheckedUpdateManyWithoutStoreInput>
+}
+
+export type SaleScalarWhereInput = {
+  AND?: Prisma.SaleScalarWhereInput | Prisma.SaleScalarWhereInput[]
+  OR?: Prisma.SaleScalarWhereInput[]
+  NOT?: Prisma.SaleScalarWhereInput | Prisma.SaleScalarWhereInput[]
+  id?: Prisma.IntFilter<"Sale"> | number
+  storeId?: Prisma.IntFilter<"Sale"> | number
+  userId?: Prisma.IntFilter<"Sale"> | number
+  date?: Prisma.DateTimeFilter<"Sale"> | Date | string
+  subtotal?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  total?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentMethod?: Prisma.StringFilter<"Sale"> | string
+  state?: Prisma.StringFilter<"Sale"> | string
+}
+
 export type SaleCreateWithoutUserInput = {
   date?: Date | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -548,12 +682,14 @@ export type SaleCreateWithoutUserInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod: string
   state?: string
+  store: Prisma.StoreCreateNestedOneWithoutSalesInput
   details?: Prisma.SaleDetailCreateNestedManyWithoutSaleInput
   layaway?: Prisma.LayawayCreateNestedOneWithoutSaleInput
 }
 
 export type SaleUncheckedCreateWithoutUserInput = {
   id?: number
+  storeId: number
   date?: Date | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -590,20 +726,6 @@ export type SaleUpdateManyWithWhereWithoutUserInput = {
   data: Prisma.XOR<Prisma.SaleUpdateManyMutationInput, Prisma.SaleUncheckedUpdateManyWithoutUserInput>
 }
 
-export type SaleScalarWhereInput = {
-  AND?: Prisma.SaleScalarWhereInput | Prisma.SaleScalarWhereInput[]
-  OR?: Prisma.SaleScalarWhereInput[]
-  NOT?: Prisma.SaleScalarWhereInput | Prisma.SaleScalarWhereInput[]
-  id?: Prisma.IntFilter<"Sale"> | number
-  userId?: Prisma.IntFilter<"Sale"> | number
-  date?: Prisma.DateTimeFilter<"Sale"> | Date | string
-  subtotal?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discount?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  total?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  paymentMethod?: Prisma.StringFilter<"Sale"> | string
-  state?: Prisma.StringFilter<"Sale"> | string
-}
-
 export type SaleCreateWithoutDetailsInput = {
   date?: Date | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -611,12 +733,14 @@ export type SaleCreateWithoutDetailsInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod: string
   state?: string
+  store: Prisma.StoreCreateNestedOneWithoutSalesInput
   user: Prisma.UserCreateNestedOneWithoutSalesInput
   layaway?: Prisma.LayawayCreateNestedOneWithoutSaleInput
 }
 
 export type SaleUncheckedCreateWithoutDetailsInput = {
   id?: number
+  storeId: number
   userId: number
   date?: Date | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -650,12 +774,14 @@ export type SaleUpdateWithoutDetailsInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.StringFieldUpdateOperationsInput | string
+  store?: Prisma.StoreUpdateOneRequiredWithoutSalesNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutSalesNestedInput
   layaway?: Prisma.LayawayUpdateOneWithoutSaleNestedInput
 }
 
 export type SaleUncheckedUpdateWithoutDetailsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  storeId?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -673,12 +799,14 @@ export type SaleCreateWithoutLayawayInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod: string
   state?: string
+  store: Prisma.StoreCreateNestedOneWithoutSalesInput
   user: Prisma.UserCreateNestedOneWithoutSalesInput
   details?: Prisma.SaleDetailCreateNestedManyWithoutSaleInput
 }
 
 export type SaleUncheckedCreateWithoutLayawayInput = {
   id?: number
+  storeId: number
   userId: number
   date?: Date | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -712,12 +840,14 @@ export type SaleUpdateWithoutLayawayInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.StringFieldUpdateOperationsInput | string
+  store?: Prisma.StoreUpdateOneRequiredWithoutSalesNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutSalesNestedInput
   details?: Prisma.SaleDetailUpdateManyWithoutSaleNestedInput
 }
 
 export type SaleUncheckedUpdateWithoutLayawayInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  storeId?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -728,8 +858,56 @@ export type SaleUncheckedUpdateWithoutLayawayInput = {
   details?: Prisma.SaleDetailUncheckedUpdateManyWithoutSaleNestedInput
 }
 
+export type SaleCreateManyStoreInput = {
+  id?: number
+  userId: number
+  date?: Date | string
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentMethod: string
+  state?: string
+}
+
+export type SaleUpdateWithoutStoreInput = {
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  user?: Prisma.UserUpdateOneRequiredWithoutSalesNestedInput
+  details?: Prisma.SaleDetailUpdateManyWithoutSaleNestedInput
+  layaway?: Prisma.LayawayUpdateOneWithoutSaleNestedInput
+}
+
+export type SaleUncheckedUpdateWithoutStoreInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  details?: Prisma.SaleDetailUncheckedUpdateManyWithoutSaleNestedInput
+  layaway?: Prisma.LayawayUncheckedUpdateOneWithoutSaleNestedInput
+}
+
+export type SaleUncheckedUpdateManyWithoutStoreInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
 export type SaleCreateManyUserInput = {
   id?: number
+  storeId: number
   date?: Date | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -745,12 +923,14 @@ export type SaleUpdateWithoutUserInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.StringFieldUpdateOperationsInput | string
+  store?: Prisma.StoreUpdateOneRequiredWithoutSalesNestedInput
   details?: Prisma.SaleDetailUpdateManyWithoutSaleNestedInput
   layaway?: Prisma.LayawayUpdateOneWithoutSaleNestedInput
 }
 
 export type SaleUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  storeId?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -763,6 +943,7 @@ export type SaleUncheckedUpdateWithoutUserInput = {
 
 export type SaleUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  storeId?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -804,6 +985,7 @@ export type SaleCountOutputTypeCountDetailsArgs<ExtArgs extends runtime.Types.Ex
 
 export type SaleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  storeId?: boolean
   userId?: boolean
   date?: boolean
   subtotal?: boolean
@@ -811,6 +993,7 @@ export type SaleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   total?: boolean
   paymentMethod?: boolean
   state?: boolean
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   details?: boolean | Prisma.Sale$detailsArgs<ExtArgs>
   layaway?: boolean | Prisma.Sale$layawayArgs<ExtArgs>
@@ -819,6 +1002,7 @@ export type SaleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 
 export type SaleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  storeId?: boolean
   userId?: boolean
   date?: boolean
   subtotal?: boolean
@@ -826,11 +1010,13 @@ export type SaleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   total?: boolean
   paymentMethod?: boolean
   state?: boolean
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sale"]>
 
 export type SaleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  storeId?: boolean
   userId?: boolean
   date?: boolean
   subtotal?: boolean
@@ -838,11 +1024,13 @@ export type SaleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   total?: boolean
   paymentMethod?: boolean
   state?: boolean
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sale"]>
 
 export type SaleSelectScalar = {
   id?: boolean
+  storeId?: boolean
   userId?: boolean
   date?: boolean
   subtotal?: boolean
@@ -852,29 +1040,34 @@ export type SaleSelectScalar = {
   state?: boolean
 }
 
-export type SaleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "date" | "subtotal" | "discount" | "total" | "paymentMethod" | "state", ExtArgs["result"]["sale"]>
+export type SaleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "storeId" | "userId" | "date" | "subtotal" | "discount" | "total" | "paymentMethod" | "state", ExtArgs["result"]["sale"]>
 export type SaleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   details?: boolean | Prisma.Sale$detailsArgs<ExtArgs>
   layaway?: boolean | Prisma.Sale$layawayArgs<ExtArgs>
   _count?: boolean | Prisma.SaleCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SaleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type SaleIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $SalePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Sale"
   objects: {
+    store: Prisma.$StorePayload<ExtArgs>
     user: Prisma.$UserPayload<ExtArgs>
     details: Prisma.$SaleDetailPayload<ExtArgs>[]
     layaway: Prisma.$LayawayPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    storeId: number
     userId: number
     date: Date
     subtotal: runtime.Decimal
@@ -1276,6 +1469,7 @@ readonly fields: SaleFieldRefs;
  */
 export interface Prisma__SaleClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  store<T extends Prisma.StoreDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StoreDefaultArgs<ExtArgs>>): Prisma.Prisma__StoreClient<runtime.Types.Result.GetResult<Prisma.$StorePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   details<T extends Prisma.Sale$detailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Sale$detailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SaleDetailPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   layaway<T extends Prisma.Sale$layawayArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Sale$layawayArgs<ExtArgs>>): Prisma.Prisma__LayawayClient<runtime.Types.Result.GetResult<Prisma.$LayawayPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -1309,6 +1503,7 @@ export interface Prisma__SaleClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface SaleFieldRefs {
   readonly id: Prisma.FieldRef<"Sale", 'Int'>
+  readonly storeId: Prisma.FieldRef<"Sale", 'Int'>
   readonly userId: Prisma.FieldRef<"Sale", 'Int'>
   readonly date: Prisma.FieldRef<"Sale", 'DateTime'>
   readonly subtotal: Prisma.FieldRef<"Sale", 'Decimal'>

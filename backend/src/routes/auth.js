@@ -14,24 +14,21 @@ const loginSchema = z.object({
 
 router.post("/login", async (req, res) => {
   const parsed = loginSchema.safeParse(req.body);
-  if (!parsed.success) {
-    return res.status(400).json({ error: "Datos inválidos" });
-  }
+  if (!parsed.success) return res.status(400).json({ error: "Datos inválidos" });
 
   const { email, password } = parsed.data;
-
   const user = await prisma.user.findUnique({
     where: { email },
     include: { role: true },
   });
 
-  // Mismo mensaje para usuario inexistente o contraseña incorrecta
-  if (!user || !(await bcrypt.compare(password, user.password))) {
+  // Mismo mensaje para usuario inexistente, cuenta inactiva o contraseña incorrecta
+  if (!user || !user.active || !(await bcrypt.compare(password, user.password))) {
     return res.status(401).json({ error: "Credenciales incorrectas" });
   }
 
   const token = jwt.sign(
-    { id: user.id, role: user.role.name },
+    { id: user.id, role: user.role.name, storeId: user.storeId },
     process.env.JWT_SECRET,
     { expiresIn: "8h" }
   );
@@ -44,6 +41,7 @@ router.post("/login", async (req, res) => {
       lastName: user.lastName,
       email: user.email,
       role: user.role.name,
+      storeId: user.storeId,
     },
   });
 });

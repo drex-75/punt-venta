@@ -5,7 +5,19 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  
+}
+
+model Store {
+  id         Int        @id @default(autoincrement())
+  name       String
+  createdAt  DateTime   @default(now())
+  users      User[]
+  categories Category[]
+  products   Product[]
+  clients    Client[]
+  sales      Sale[]
+  layaways   Layaway[]
+  @@map("stores")
 }
 
 model Role {
@@ -18,19 +30,24 @@ model Role {
 }
 
 model User {
-  id        Int     @id @default(autoincrement())
-  roleId    Int
-  role      Role    @relation(fields: [roleId], references: [id])
-  name      String
-  lastName  String
-  email     String  @unique
-  password  String
-  sales     Sale[]
+  id       Int     @id @default(autoincrement())
+  roleId   Int
+  role     Role    @relation(fields: [roleId], references: [id])
+  storeId  Int
+  store    Store   @relation(fields: [storeId], references: [id])
+  name     String
+  lastName String
+  email    String  @unique
+  password String
+  active   Boolean @default(true)
+  sales    Sale[]
   @@map("users")
 }
 
 model Category {
   id          Int       @id @default(autoincrement())
+  storeId     Int
+  store       Store     @relation(fields: [storeId], references: [id])
   name        String
   description String?
   products    Product[]
@@ -39,6 +56,8 @@ model Category {
 
 model Product {
   id            Int          @id @default(autoincrement())
+  storeId       Int
+  store         Store        @relation(fields: [storeId], references: [id])
   categoryId    Int
   category      Category     @relation(fields: [categoryId], references: [id])
   name          String
@@ -53,6 +72,8 @@ model Product {
 
 model Client {
   id       Int       @id @default(autoincrement())
+  storeId  Int
+  store    Store     @relation(fields: [storeId], references: [id])
   name     String
   lastName String
   phone    String?
@@ -62,6 +83,8 @@ model Client {
 
 model Sale {
   id            Int          @id @default(autoincrement())
+  storeId       Int
+  store         Store        @relation(fields: [storeId], references: [id])
   userId        Int
   user          User         @relation(fields: [userId], references: [id])
   date          DateTime     @default(now())
@@ -69,7 +92,7 @@ model Sale {
   discount      Decimal      @default(0) @db.Decimal(10, 2)
   total         Decimal      @db.Decimal(10, 2)
   paymentMethod String
-  state         String       @default("completed") // completed | layaway | cancelled
+  state         String       @default("completed")
   details       SaleDetail[]
   layaway       Layaway?
   @@map("sales")
@@ -89,6 +112,8 @@ model SaleDetail {
 
 model Layaway {
   id                 Int       @id @default(autoincrement())
+  storeId            Int
+  store              Store     @relation(fields: [storeId], references: [id])
   saleId             Int       @unique
   sale               Sale      @relation(fields: [saleId], references: [id])
   clientId           Int
@@ -96,7 +121,7 @@ model Layaway {
   createdAt          DateTime  @default(now())
   deadline           DateTime?
   outstandingBalance Decimal   @db.Decimal(10, 2)
-  state              String    @default("pending") // pending | paid | cancelled
+  state              String    @default("pending")
   payments           Payment[]
   @@map("layaways")
 }

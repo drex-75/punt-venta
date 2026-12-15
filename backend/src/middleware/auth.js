@@ -1,17 +1,29 @@
 import jwt from "jsonwebtoken";
+import { prisma } from "../lib/prisma.js";
 
-export function requireAuth(req, res, next) {
+export async function requireAuth(req, res, next) {
   const header = req.headers.authorization || "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : null;
-
   if (!token) return res.status(401).json({ error: "No autorizado" });
 
+  let payload;
   try {
-    req.user = jwt.verify(token, process.env.JWT_SECRET);
-    next();
+    payload = jwt.verify(token, process.env.JWT_SECRET);
   } catch {
     return res.status(401).json({ error: "Sesión inválida o expirada" });
   }
+
+  // Se revisa en la base en cada petición: el rol, el puesto y si la cuenta sigue activa
+  const user = await prisma.user.findUnique({
+    where: { id: payload.id },
+    include: { role: true },
+  });
+  if (!user || !user.active) {
+    return res.status(401).json({ error: "Cuenta desactivada" });
+  }
+
+  req.user = { id: user.id, role: user.role.name, storeId: user.storeId };
+  next();
 }
 
 export function requireRole(...roles) {

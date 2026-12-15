@@ -28,6 +28,7 @@ export type AggregateLayaway = {
 
 export type LayawayAvgAggregateOutputType = {
   id: number | null
+  storeId: number | null
   saleId: number | null
   clientId: number | null
   outstandingBalance: runtime.Decimal | null
@@ -35,6 +36,7 @@ export type LayawayAvgAggregateOutputType = {
 
 export type LayawaySumAggregateOutputType = {
   id: number | null
+  storeId: number | null
   saleId: number | null
   clientId: number | null
   outstandingBalance: runtime.Decimal | null
@@ -42,6 +44,7 @@ export type LayawaySumAggregateOutputType = {
 
 export type LayawayMinAggregateOutputType = {
   id: number | null
+  storeId: number | null
   saleId: number | null
   clientId: number | null
   createdAt: Date | null
@@ -52,6 +55,7 @@ export type LayawayMinAggregateOutputType = {
 
 export type LayawayMaxAggregateOutputType = {
   id: number | null
+  storeId: number | null
   saleId: number | null
   clientId: number | null
   createdAt: Date | null
@@ -62,6 +66,7 @@ export type LayawayMaxAggregateOutputType = {
 
 export type LayawayCountAggregateOutputType = {
   id: number
+  storeId: number
   saleId: number
   clientId: number
   createdAt: number
@@ -74,6 +79,7 @@ export type LayawayCountAggregateOutputType = {
 
 export type LayawayAvgAggregateInputType = {
   id?: true
+  storeId?: true
   saleId?: true
   clientId?: true
   outstandingBalance?: true
@@ -81,6 +87,7 @@ export type LayawayAvgAggregateInputType = {
 
 export type LayawaySumAggregateInputType = {
   id?: true
+  storeId?: true
   saleId?: true
   clientId?: true
   outstandingBalance?: true
@@ -88,6 +95,7 @@ export type LayawaySumAggregateInputType = {
 
 export type LayawayMinAggregateInputType = {
   id?: true
+  storeId?: true
   saleId?: true
   clientId?: true
   createdAt?: true
@@ -98,6 +106,7 @@ export type LayawayMinAggregateInputType = {
 
 export type LayawayMaxAggregateInputType = {
   id?: true
+  storeId?: true
   saleId?: true
   clientId?: true
   createdAt?: true
@@ -108,6 +117,7 @@ export type LayawayMaxAggregateInputType = {
 
 export type LayawayCountAggregateInputType = {
   id?: true
+  storeId?: true
   saleId?: true
   clientId?: true
   createdAt?: true
@@ -205,6 +215,7 @@ export type LayawayGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type LayawayGroupByOutputType = {
   id: number
+  storeId: number
   saleId: number
   clientId: number
   createdAt: Date
@@ -238,12 +249,14 @@ export type LayawayWhereInput = {
   OR?: Prisma.LayawayWhereInput[]
   NOT?: Prisma.LayawayWhereInput | Prisma.LayawayWhereInput[]
   id?: Prisma.IntFilter<"Layaway"> | number
+  storeId?: Prisma.IntFilter<"Layaway"> | number
   saleId?: Prisma.IntFilter<"Layaway"> | number
   clientId?: Prisma.IntFilter<"Layaway"> | number
   createdAt?: Prisma.DateTimeFilter<"Layaway"> | Date | string
   deadline?: Prisma.DateTimeNullableFilter<"Layaway"> | Date | string | null
   outstandingBalance?: Prisma.DecimalFilter<"Layaway"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   state?: Prisma.StringFilter<"Layaway"> | string
+  store?: Prisma.XOR<Prisma.StoreScalarRelationFilter, Prisma.StoreWhereInput>
   sale?: Prisma.XOR<Prisma.SaleScalarRelationFilter, Prisma.SaleWhereInput>
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   payments?: Prisma.PaymentListRelationFilter
@@ -251,12 +264,14 @@ export type LayawayWhereInput = {
 
 export type LayawayOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   saleId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deadline?: Prisma.SortOrderInput | Prisma.SortOrder
   outstandingBalance?: Prisma.SortOrder
   state?: Prisma.SortOrder
+  store?: Prisma.StoreOrderByWithRelationInput
   sale?: Prisma.SaleOrderByWithRelationInput
   client?: Prisma.ClientOrderByWithRelationInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
@@ -268,11 +283,13 @@ export type LayawayWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.LayawayWhereInput | Prisma.LayawayWhereInput[]
   OR?: Prisma.LayawayWhereInput[]
   NOT?: Prisma.LayawayWhereInput | Prisma.LayawayWhereInput[]
+  storeId?: Prisma.IntFilter<"Layaway"> | number
   clientId?: Prisma.IntFilter<"Layaway"> | number
   createdAt?: Prisma.DateTimeFilter<"Layaway"> | Date | string
   deadline?: Prisma.DateTimeNullableFilter<"Layaway"> | Date | string | null
   outstandingBalance?: Prisma.DecimalFilter<"Layaway"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   state?: Prisma.StringFilter<"Layaway"> | string
+  store?: Prisma.XOR<Prisma.StoreScalarRelationFilter, Prisma.StoreWhereInput>
   sale?: Prisma.XOR<Prisma.SaleScalarRelationFilter, Prisma.SaleWhereInput>
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   payments?: Prisma.PaymentListRelationFilter
@@ -280,6 +297,7 @@ export type LayawayWhereUniqueInput = Prisma.AtLeast<{
 
 export type LayawayOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   saleId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -298,6 +316,7 @@ export type LayawayScalarWhereWithAggregatesInput = {
   OR?: Prisma.LayawayScalarWhereWithAggregatesInput[]
   NOT?: Prisma.LayawayScalarWhereWithAggregatesInput | Prisma.LayawayScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Layaway"> | number
+  storeId?: Prisma.IntWithAggregatesFilter<"Layaway"> | number
   saleId?: Prisma.IntWithAggregatesFilter<"Layaway"> | number
   clientId?: Prisma.IntWithAggregatesFilter<"Layaway"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Layaway"> | Date | string
@@ -311,6 +330,7 @@ export type LayawayCreateInput = {
   deadline?: Date | string | null
   outstandingBalance: runtime.Decimal | runtime.DecimalJsLike | number | string
   state?: string
+  store: Prisma.StoreCreateNestedOneWithoutLayawaysInput
   sale: Prisma.SaleCreateNestedOneWithoutLayawayInput
   client: Prisma.ClientCreateNestedOneWithoutLayawaysInput
   payments?: Prisma.PaymentCreateNestedManyWithoutLayawayInput
@@ -318,6 +338,7 @@ export type LayawayCreateInput = {
 
 export type LayawayUncheckedCreateInput = {
   id?: number
+  storeId: number
   saleId: number
   clientId: number
   createdAt?: Date | string
@@ -332,6 +353,7 @@ export type LayawayUpdateInput = {
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   outstandingBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   state?: Prisma.StringFieldUpdateOperationsInput | string
+  store?: Prisma.StoreUpdateOneRequiredWithoutLayawaysNestedInput
   sale?: Prisma.SaleUpdateOneRequiredWithoutLayawayNestedInput
   client?: Prisma.ClientUpdateOneRequiredWithoutLayawaysNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutLayawayNestedInput
@@ -339,6 +361,7 @@ export type LayawayUpdateInput = {
 
 export type LayawayUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  storeId?: Prisma.IntFieldUpdateOperationsInput | number
   saleId?: Prisma.IntFieldUpdateOperationsInput | number
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -350,6 +373,7 @@ export type LayawayUncheckedUpdateInput = {
 
 export type LayawayCreateManyInput = {
   id?: number
+  storeId: number
   saleId: number
   clientId: number
   createdAt?: Date | string
@@ -367,6 +391,7 @@ export type LayawayUpdateManyMutationInput = {
 
 export type LayawayUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  storeId?: Prisma.IntFieldUpdateOperationsInput | number
   saleId?: Prisma.IntFieldUpdateOperationsInput | number
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -392,6 +417,7 @@ export type LayawayNullableScalarRelationFilter = {
 
 export type LayawayCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   saleId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -402,6 +428,7 @@ export type LayawayCountOrderByAggregateInput = {
 
 export type LayawayAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   saleId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   outstandingBalance?: Prisma.SortOrder
@@ -409,6 +436,7 @@ export type LayawayAvgOrderByAggregateInput = {
 
 export type LayawayMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   saleId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -419,6 +447,7 @@ export type LayawayMaxOrderByAggregateInput = {
 
 export type LayawayMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   saleId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -429,6 +458,7 @@ export type LayawayMinOrderByAggregateInput = {
 
 export type LayawaySumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   saleId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   outstandingBalance?: Prisma.SortOrder
@@ -437,6 +467,48 @@ export type LayawaySumOrderByAggregateInput = {
 export type LayawayScalarRelationFilter = {
   is?: Prisma.LayawayWhereInput
   isNot?: Prisma.LayawayWhereInput
+}
+
+export type LayawayCreateNestedManyWithoutStoreInput = {
+  create?: Prisma.XOR<Prisma.LayawayCreateWithoutStoreInput, Prisma.LayawayUncheckedCreateWithoutStoreInput> | Prisma.LayawayCreateWithoutStoreInput[] | Prisma.LayawayUncheckedCreateWithoutStoreInput[]
+  connectOrCreate?: Prisma.LayawayCreateOrConnectWithoutStoreInput | Prisma.LayawayCreateOrConnectWithoutStoreInput[]
+  createMany?: Prisma.LayawayCreateManyStoreInputEnvelope
+  connect?: Prisma.LayawayWhereUniqueInput | Prisma.LayawayWhereUniqueInput[]
+}
+
+export type LayawayUncheckedCreateNestedManyWithoutStoreInput = {
+  create?: Prisma.XOR<Prisma.LayawayCreateWithoutStoreInput, Prisma.LayawayUncheckedCreateWithoutStoreInput> | Prisma.LayawayCreateWithoutStoreInput[] | Prisma.LayawayUncheckedCreateWithoutStoreInput[]
+  connectOrCreate?: Prisma.LayawayCreateOrConnectWithoutStoreInput | Prisma.LayawayCreateOrConnectWithoutStoreInput[]
+  createMany?: Prisma.LayawayCreateManyStoreInputEnvelope
+  connect?: Prisma.LayawayWhereUniqueInput | Prisma.LayawayWhereUniqueInput[]
+}
+
+export type LayawayUpdateManyWithoutStoreNestedInput = {
+  create?: Prisma.XOR<Prisma.LayawayCreateWithoutStoreInput, Prisma.LayawayUncheckedCreateWithoutStoreInput> | Prisma.LayawayCreateWithoutStoreInput[] | Prisma.LayawayUncheckedCreateWithoutStoreInput[]
+  connectOrCreate?: Prisma.LayawayCreateOrConnectWithoutStoreInput | Prisma.LayawayCreateOrConnectWithoutStoreInput[]
+  upsert?: Prisma.LayawayUpsertWithWhereUniqueWithoutStoreInput | Prisma.LayawayUpsertWithWhereUniqueWithoutStoreInput[]
+  createMany?: Prisma.LayawayCreateManyStoreInputEnvelope
+  set?: Prisma.LayawayWhereUniqueInput | Prisma.LayawayWhereUniqueInput[]
+  disconnect?: Prisma.LayawayWhereUniqueInput | Prisma.LayawayWhereUniqueInput[]
+  delete?: Prisma.LayawayWhereUniqueInput | Prisma.LayawayWhereUniqueInput[]
+  connect?: Prisma.LayawayWhereUniqueInput | Prisma.LayawayWhereUniqueInput[]
+  update?: Prisma.LayawayUpdateWithWhereUniqueWithoutStoreInput | Prisma.LayawayUpdateWithWhereUniqueWithoutStoreInput[]
+  updateMany?: Prisma.LayawayUpdateManyWithWhereWithoutStoreInput | Prisma.LayawayUpdateManyWithWhereWithoutStoreInput[]
+  deleteMany?: Prisma.LayawayScalarWhereInput | Prisma.LayawayScalarWhereInput[]
+}
+
+export type LayawayUncheckedUpdateManyWithoutStoreNestedInput = {
+  create?: Prisma.XOR<Prisma.LayawayCreateWithoutStoreInput, Prisma.LayawayUncheckedCreateWithoutStoreInput> | Prisma.LayawayCreateWithoutStoreInput[] | Prisma.LayawayUncheckedCreateWithoutStoreInput[]
+  connectOrCreate?: Prisma.LayawayCreateOrConnectWithoutStoreInput | Prisma.LayawayCreateOrConnectWithoutStoreInput[]
+  upsert?: Prisma.LayawayUpsertWithWhereUniqueWithoutStoreInput | Prisma.LayawayUpsertWithWhereUniqueWithoutStoreInput[]
+  createMany?: Prisma.LayawayCreateManyStoreInputEnvelope
+  set?: Prisma.LayawayWhereUniqueInput | Prisma.LayawayWhereUniqueInput[]
+  disconnect?: Prisma.LayawayWhereUniqueInput | Prisma.LayawayWhereUniqueInput[]
+  delete?: Prisma.LayawayWhereUniqueInput | Prisma.LayawayWhereUniqueInput[]
+  connect?: Prisma.LayawayWhereUniqueInput | Prisma.LayawayWhereUniqueInput[]
+  update?: Prisma.LayawayUpdateWithWhereUniqueWithoutStoreInput | Prisma.LayawayUpdateWithWhereUniqueWithoutStoreInput[]
+  updateMany?: Prisma.LayawayUpdateManyWithWhereWithoutStoreInput | Prisma.LayawayUpdateManyWithWhereWithoutStoreInput[]
+  deleteMany?: Prisma.LayawayScalarWhereInput | Prisma.LayawayScalarWhereInput[]
 }
 
 export type LayawayCreateNestedManyWithoutClientInput = {
@@ -531,17 +603,80 @@ export type LayawayUpdateOneRequiredWithoutPaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LayawayUpdateToOneWithWhereWithoutPaymentsInput, Prisma.LayawayUpdateWithoutPaymentsInput>, Prisma.LayawayUncheckedUpdateWithoutPaymentsInput>
 }
 
+export type LayawayCreateWithoutStoreInput = {
+  createdAt?: Date | string
+  deadline?: Date | string | null
+  outstandingBalance: runtime.Decimal | runtime.DecimalJsLike | number | string
+  state?: string
+  sale: Prisma.SaleCreateNestedOneWithoutLayawayInput
+  client: Prisma.ClientCreateNestedOneWithoutLayawaysInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutLayawayInput
+}
+
+export type LayawayUncheckedCreateWithoutStoreInput = {
+  id?: number
+  saleId: number
+  clientId: number
+  createdAt?: Date | string
+  deadline?: Date | string | null
+  outstandingBalance: runtime.Decimal | runtime.DecimalJsLike | number | string
+  state?: string
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLayawayInput
+}
+
+export type LayawayCreateOrConnectWithoutStoreInput = {
+  where: Prisma.LayawayWhereUniqueInput
+  create: Prisma.XOR<Prisma.LayawayCreateWithoutStoreInput, Prisma.LayawayUncheckedCreateWithoutStoreInput>
+}
+
+export type LayawayCreateManyStoreInputEnvelope = {
+  data: Prisma.LayawayCreateManyStoreInput | Prisma.LayawayCreateManyStoreInput[]
+  skipDuplicates?: boolean
+}
+
+export type LayawayUpsertWithWhereUniqueWithoutStoreInput = {
+  where: Prisma.LayawayWhereUniqueInput
+  update: Prisma.XOR<Prisma.LayawayUpdateWithoutStoreInput, Prisma.LayawayUncheckedUpdateWithoutStoreInput>
+  create: Prisma.XOR<Prisma.LayawayCreateWithoutStoreInput, Prisma.LayawayUncheckedCreateWithoutStoreInput>
+}
+
+export type LayawayUpdateWithWhereUniqueWithoutStoreInput = {
+  where: Prisma.LayawayWhereUniqueInput
+  data: Prisma.XOR<Prisma.LayawayUpdateWithoutStoreInput, Prisma.LayawayUncheckedUpdateWithoutStoreInput>
+}
+
+export type LayawayUpdateManyWithWhereWithoutStoreInput = {
+  where: Prisma.LayawayScalarWhereInput
+  data: Prisma.XOR<Prisma.LayawayUpdateManyMutationInput, Prisma.LayawayUncheckedUpdateManyWithoutStoreInput>
+}
+
+export type LayawayScalarWhereInput = {
+  AND?: Prisma.LayawayScalarWhereInput | Prisma.LayawayScalarWhereInput[]
+  OR?: Prisma.LayawayScalarWhereInput[]
+  NOT?: Prisma.LayawayScalarWhereInput | Prisma.LayawayScalarWhereInput[]
+  id?: Prisma.IntFilter<"Layaway"> | number
+  storeId?: Prisma.IntFilter<"Layaway"> | number
+  saleId?: Prisma.IntFilter<"Layaway"> | number
+  clientId?: Prisma.IntFilter<"Layaway"> | number
+  createdAt?: Prisma.DateTimeFilter<"Layaway"> | Date | string
+  deadline?: Prisma.DateTimeNullableFilter<"Layaway"> | Date | string | null
+  outstandingBalance?: Prisma.DecimalFilter<"Layaway"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  state?: Prisma.StringFilter<"Layaway"> | string
+}
+
 export type LayawayCreateWithoutClientInput = {
   createdAt?: Date | string
   deadline?: Date | string | null
   outstandingBalance: runtime.Decimal | runtime.DecimalJsLike | number | string
   state?: string
+  store: Prisma.StoreCreateNestedOneWithoutLayawaysInput
   sale: Prisma.SaleCreateNestedOneWithoutLayawayInput
   payments?: Prisma.PaymentCreateNestedManyWithoutLayawayInput
 }
 
 export type LayawayUncheckedCreateWithoutClientInput = {
   id?: number
+  storeId: number
   saleId: number
   createdAt?: Date | string
   deadline?: Date | string | null
@@ -576,30 +711,19 @@ export type LayawayUpdateManyWithWhereWithoutClientInput = {
   data: Prisma.XOR<Prisma.LayawayUpdateManyMutationInput, Prisma.LayawayUncheckedUpdateManyWithoutClientInput>
 }
 
-export type LayawayScalarWhereInput = {
-  AND?: Prisma.LayawayScalarWhereInput | Prisma.LayawayScalarWhereInput[]
-  OR?: Prisma.LayawayScalarWhereInput[]
-  NOT?: Prisma.LayawayScalarWhereInput | Prisma.LayawayScalarWhereInput[]
-  id?: Prisma.IntFilter<"Layaway"> | number
-  saleId?: Prisma.IntFilter<"Layaway"> | number
-  clientId?: Prisma.IntFilter<"Layaway"> | number
-  createdAt?: Prisma.DateTimeFilter<"Layaway"> | Date | string
-  deadline?: Prisma.DateTimeNullableFilter<"Layaway"> | Date | string | null
-  outstandingBalance?: Prisma.DecimalFilter<"Layaway"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  state?: Prisma.StringFilter<"Layaway"> | string
-}
-
 export type LayawayCreateWithoutSaleInput = {
   createdAt?: Date | string
   deadline?: Date | string | null
   outstandingBalance: runtime.Decimal | runtime.DecimalJsLike | number | string
   state?: string
+  store: Prisma.StoreCreateNestedOneWithoutLayawaysInput
   client: Prisma.ClientCreateNestedOneWithoutLayawaysInput
   payments?: Prisma.PaymentCreateNestedManyWithoutLayawayInput
 }
 
 export type LayawayUncheckedCreateWithoutSaleInput = {
   id?: number
+  storeId: number
   clientId: number
   createdAt?: Date | string
   deadline?: Date | string | null
@@ -629,12 +753,14 @@ export type LayawayUpdateWithoutSaleInput = {
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   outstandingBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   state?: Prisma.StringFieldUpdateOperationsInput | string
+  store?: Prisma.StoreUpdateOneRequiredWithoutLayawaysNestedInput
   client?: Prisma.ClientUpdateOneRequiredWithoutLayawaysNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutLayawayNestedInput
 }
 
 export type LayawayUncheckedUpdateWithoutSaleInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  storeId?: Prisma.IntFieldUpdateOperationsInput | number
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -648,12 +774,14 @@ export type LayawayCreateWithoutPaymentsInput = {
   deadline?: Date | string | null
   outstandingBalance: runtime.Decimal | runtime.DecimalJsLike | number | string
   state?: string
+  store: Prisma.StoreCreateNestedOneWithoutLayawaysInput
   sale: Prisma.SaleCreateNestedOneWithoutLayawayInput
   client: Prisma.ClientCreateNestedOneWithoutLayawaysInput
 }
 
 export type LayawayUncheckedCreateWithoutPaymentsInput = {
   id?: number
+  storeId: number
   saleId: number
   clientId: number
   createdAt?: Date | string
@@ -683,11 +811,54 @@ export type LayawayUpdateWithoutPaymentsInput = {
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   outstandingBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   state?: Prisma.StringFieldUpdateOperationsInput | string
+  store?: Prisma.StoreUpdateOneRequiredWithoutLayawaysNestedInput
   sale?: Prisma.SaleUpdateOneRequiredWithoutLayawayNestedInput
   client?: Prisma.ClientUpdateOneRequiredWithoutLayawaysNestedInput
 }
 
 export type LayawayUncheckedUpdateWithoutPaymentsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  storeId?: Prisma.IntFieldUpdateOperationsInput | number
+  saleId?: Prisma.IntFieldUpdateOperationsInput | number
+  clientId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  outstandingBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type LayawayCreateManyStoreInput = {
+  id?: number
+  saleId: number
+  clientId: number
+  createdAt?: Date | string
+  deadline?: Date | string | null
+  outstandingBalance: runtime.Decimal | runtime.DecimalJsLike | number | string
+  state?: string
+}
+
+export type LayawayUpdateWithoutStoreInput = {
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  outstandingBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  sale?: Prisma.SaleUpdateOneRequiredWithoutLayawayNestedInput
+  client?: Prisma.ClientUpdateOneRequiredWithoutLayawaysNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutLayawayNestedInput
+}
+
+export type LayawayUncheckedUpdateWithoutStoreInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  saleId?: Prisma.IntFieldUpdateOperationsInput | number
+  clientId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  outstandingBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutLayawayNestedInput
+}
+
+export type LayawayUncheckedUpdateManyWithoutStoreInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   saleId?: Prisma.IntFieldUpdateOperationsInput | number
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -699,6 +870,7 @@ export type LayawayUncheckedUpdateWithoutPaymentsInput = {
 
 export type LayawayCreateManyClientInput = {
   id?: number
+  storeId: number
   saleId: number
   createdAt?: Date | string
   deadline?: Date | string | null
@@ -711,12 +883,14 @@ export type LayawayUpdateWithoutClientInput = {
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   outstandingBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   state?: Prisma.StringFieldUpdateOperationsInput | string
+  store?: Prisma.StoreUpdateOneRequiredWithoutLayawaysNestedInput
   sale?: Prisma.SaleUpdateOneRequiredWithoutLayawayNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutLayawayNestedInput
 }
 
 export type LayawayUncheckedUpdateWithoutClientInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  storeId?: Prisma.IntFieldUpdateOperationsInput | number
   saleId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -727,6 +901,7 @@ export type LayawayUncheckedUpdateWithoutClientInput = {
 
 export type LayawayUncheckedUpdateManyWithoutClientInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  storeId?: Prisma.IntFieldUpdateOperationsInput | number
   saleId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -767,12 +942,14 @@ export type LayawayCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Type
 
 export type LayawaySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  storeId?: boolean
   saleId?: boolean
   clientId?: boolean
   createdAt?: boolean
   deadline?: boolean
   outstandingBalance?: boolean
   state?: boolean
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   payments?: boolean | Prisma.Layaway$paymentsArgs<ExtArgs>
@@ -781,30 +958,35 @@ export type LayawaySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 
 export type LayawaySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  storeId?: boolean
   saleId?: boolean
   clientId?: boolean
   createdAt?: boolean
   deadline?: boolean
   outstandingBalance?: boolean
   state?: boolean
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["layaway"]>
 
 export type LayawaySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  storeId?: boolean
   saleId?: boolean
   clientId?: boolean
   createdAt?: boolean
   deadline?: boolean
   outstandingBalance?: boolean
   state?: boolean
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["layaway"]>
 
 export type LayawaySelectScalar = {
   id?: boolean
+  storeId?: boolean
   saleId?: boolean
   clientId?: boolean
   createdAt?: boolean
@@ -813,18 +995,21 @@ export type LayawaySelectScalar = {
   state?: boolean
 }
 
-export type LayawayOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "saleId" | "clientId" | "createdAt" | "deadline" | "outstandingBalance" | "state", ExtArgs["result"]["layaway"]>
+export type LayawayOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "storeId" | "saleId" | "clientId" | "createdAt" | "deadline" | "outstandingBalance" | "state", ExtArgs["result"]["layaway"]>
 export type LayawayInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   payments?: boolean | Prisma.Layaway$paymentsArgs<ExtArgs>
   _count?: boolean | Prisma.LayawayCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LayawayIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
 }
 export type LayawayIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
 }
@@ -832,12 +1017,14 @@ export type LayawayIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type $LayawayPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Layaway"
   objects: {
+    store: Prisma.$StorePayload<ExtArgs>
     sale: Prisma.$SalePayload<ExtArgs>
     client: Prisma.$ClientPayload<ExtArgs>
     payments: Prisma.$PaymentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    storeId: number
     saleId: number
     clientId: number
     createdAt: Date
@@ -1238,6 +1425,7 @@ readonly fields: LayawayFieldRefs;
  */
 export interface Prisma__LayawayClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  store<T extends Prisma.StoreDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StoreDefaultArgs<ExtArgs>>): Prisma.Prisma__StoreClient<runtime.Types.Result.GetResult<Prisma.$StorePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   sale<T extends Prisma.SaleDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SaleDefaultArgs<ExtArgs>>): Prisma.Prisma__SaleClient<runtime.Types.Result.GetResult<Prisma.$SalePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   client<T extends Prisma.ClientDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClientDefaultArgs<ExtArgs>>): Prisma.Prisma__ClientClient<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   payments<T extends Prisma.Layaway$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Layaway$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1271,6 +1459,7 @@ export interface Prisma__LayawayClient<T, Null = never, ExtArgs extends runtime.
  */
 export interface LayawayFieldRefs {
   readonly id: Prisma.FieldRef<"Layaway", 'Int'>
+  readonly storeId: Prisma.FieldRef<"Layaway", 'Int'>
   readonly saleId: Prisma.FieldRef<"Layaway", 'Int'>
   readonly clientId: Prisma.FieldRef<"Layaway", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Layaway", 'DateTime'>

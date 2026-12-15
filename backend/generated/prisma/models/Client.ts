@@ -28,14 +28,17 @@ export type AggregateClient = {
 
 export type ClientAvgAggregateOutputType = {
   id: number | null
+  storeId: number | null
 }
 
 export type ClientSumAggregateOutputType = {
   id: number | null
+  storeId: number | null
 }
 
 export type ClientMinAggregateOutputType = {
   id: number | null
+  storeId: number | null
   name: string | null
   lastName: string | null
   phone: string | null
@@ -43,6 +46,7 @@ export type ClientMinAggregateOutputType = {
 
 export type ClientMaxAggregateOutputType = {
   id: number | null
+  storeId: number | null
   name: string | null
   lastName: string | null
   phone: string | null
@@ -50,6 +54,7 @@ export type ClientMaxAggregateOutputType = {
 
 export type ClientCountAggregateOutputType = {
   id: number
+  storeId: number
   name: number
   lastName: number
   phone: number
@@ -59,14 +64,17 @@ export type ClientCountAggregateOutputType = {
 
 export type ClientAvgAggregateInputType = {
   id?: true
+  storeId?: true
 }
 
 export type ClientSumAggregateInputType = {
   id?: true
+  storeId?: true
 }
 
 export type ClientMinAggregateInputType = {
   id?: true
+  storeId?: true
   name?: true
   lastName?: true
   phone?: true
@@ -74,6 +82,7 @@ export type ClientMinAggregateInputType = {
 
 export type ClientMaxAggregateInputType = {
   id?: true
+  storeId?: true
   name?: true
   lastName?: true
   phone?: true
@@ -81,6 +90,7 @@ export type ClientMaxAggregateInputType = {
 
 export type ClientCountAggregateInputType = {
   id?: true
+  storeId?: true
   name?: true
   lastName?: true
   phone?: true
@@ -175,6 +185,7 @@ export type ClientGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 
 export type ClientGroupByOutputType = {
   id: number
+  storeId: number
   name: string
   lastName: string
   phone: string | null
@@ -205,17 +216,21 @@ export type ClientWhereInput = {
   OR?: Prisma.ClientWhereInput[]
   NOT?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
   id?: Prisma.IntFilter<"Client"> | number
+  storeId?: Prisma.IntFilter<"Client"> | number
   name?: Prisma.StringFilter<"Client"> | string
   lastName?: Prisma.StringFilter<"Client"> | string
   phone?: Prisma.StringNullableFilter<"Client"> | string | null
+  store?: Prisma.XOR<Prisma.StoreScalarRelationFilter, Prisma.StoreWhereInput>
   layaways?: Prisma.LayawayListRelationFilter
 }
 
 export type ClientOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  store?: Prisma.StoreOrderByWithRelationInput
   layaways?: Prisma.LayawayOrderByRelationAggregateInput
 }
 
@@ -224,14 +239,17 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
   OR?: Prisma.ClientWhereInput[]
   NOT?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
+  storeId?: Prisma.IntFilter<"Client"> | number
   name?: Prisma.StringFilter<"Client"> | string
   lastName?: Prisma.StringFilter<"Client"> | string
   phone?: Prisma.StringNullableFilter<"Client"> | string | null
+  store?: Prisma.XOR<Prisma.StoreScalarRelationFilter, Prisma.StoreWhereInput>
   layaways?: Prisma.LayawayListRelationFilter
 }, "id">
 
 export type ClientOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -247,6 +265,7 @@ export type ClientScalarWhereWithAggregatesInput = {
   OR?: Prisma.ClientScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ClientScalarWhereWithAggregatesInput | Prisma.ClientScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Client"> | number
+  storeId?: Prisma.IntWithAggregatesFilter<"Client"> | number
   name?: Prisma.StringWithAggregatesFilter<"Client"> | string
   lastName?: Prisma.StringWithAggregatesFilter<"Client"> | string
   phone?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
@@ -256,11 +275,13 @@ export type ClientCreateInput = {
   name: string
   lastName: string
   phone?: string | null
+  store: Prisma.StoreCreateNestedOneWithoutClientsInput
   layaways?: Prisma.LayawayCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateInput = {
   id?: number
+  storeId: number
   name: string
   lastName: string
   phone?: string | null
@@ -271,11 +292,13 @@ export type ClientUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store?: Prisma.StoreUpdateOneRequiredWithoutClientsNestedInput
   layaways?: Prisma.LayawayUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  storeId?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -284,6 +307,7 @@ export type ClientUncheckedUpdateInput = {
 
 export type ClientCreateManyInput = {
   id?: number
+  storeId: number
   name: string
   lastName: string
   phone?: string | null
@@ -297,13 +321,25 @@ export type ClientUpdateManyMutationInput = {
 
 export type ClientUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  storeId?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
+export type ClientListRelationFilter = {
+  every?: Prisma.ClientWhereInput
+  some?: Prisma.ClientWhereInput
+  none?: Prisma.ClientWhereInput
+}
+
+export type ClientOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
 export type ClientCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
@@ -311,10 +347,12 @@ export type ClientCountOrderByAggregateInput = {
 
 export type ClientAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
 }
 
 export type ClientMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
@@ -322,6 +360,7 @@ export type ClientMaxOrderByAggregateInput = {
 
 export type ClientMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
@@ -329,11 +368,54 @@ export type ClientMinOrderByAggregateInput = {
 
 export type ClientSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  storeId?: Prisma.SortOrder
 }
 
 export type ClientScalarRelationFilter = {
   is?: Prisma.ClientWhereInput
   isNot?: Prisma.ClientWhereInput
+}
+
+export type ClientCreateNestedManyWithoutStoreInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutStoreInput, Prisma.ClientUncheckedCreateWithoutStoreInput> | Prisma.ClientCreateWithoutStoreInput[] | Prisma.ClientUncheckedCreateWithoutStoreInput[]
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutStoreInput | Prisma.ClientCreateOrConnectWithoutStoreInput[]
+  createMany?: Prisma.ClientCreateManyStoreInputEnvelope
+  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+}
+
+export type ClientUncheckedCreateNestedManyWithoutStoreInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutStoreInput, Prisma.ClientUncheckedCreateWithoutStoreInput> | Prisma.ClientCreateWithoutStoreInput[] | Prisma.ClientUncheckedCreateWithoutStoreInput[]
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutStoreInput | Prisma.ClientCreateOrConnectWithoutStoreInput[]
+  createMany?: Prisma.ClientCreateManyStoreInputEnvelope
+  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+}
+
+export type ClientUpdateManyWithoutStoreNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutStoreInput, Prisma.ClientUncheckedCreateWithoutStoreInput> | Prisma.ClientCreateWithoutStoreInput[] | Prisma.ClientUncheckedCreateWithoutStoreInput[]
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutStoreInput | Prisma.ClientCreateOrConnectWithoutStoreInput[]
+  upsert?: Prisma.ClientUpsertWithWhereUniqueWithoutStoreInput | Prisma.ClientUpsertWithWhereUniqueWithoutStoreInput[]
+  createMany?: Prisma.ClientCreateManyStoreInputEnvelope
+  set?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  disconnect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  delete?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  update?: Prisma.ClientUpdateWithWhereUniqueWithoutStoreInput | Prisma.ClientUpdateWithWhereUniqueWithoutStoreInput[]
+  updateMany?: Prisma.ClientUpdateManyWithWhereWithoutStoreInput | Prisma.ClientUpdateManyWithWhereWithoutStoreInput[]
+  deleteMany?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
+}
+
+export type ClientUncheckedUpdateManyWithoutStoreNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutStoreInput, Prisma.ClientUncheckedCreateWithoutStoreInput> | Prisma.ClientCreateWithoutStoreInput[] | Prisma.ClientUncheckedCreateWithoutStoreInput[]
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutStoreInput | Prisma.ClientCreateOrConnectWithoutStoreInput[]
+  upsert?: Prisma.ClientUpsertWithWhereUniqueWithoutStoreInput | Prisma.ClientUpsertWithWhereUniqueWithoutStoreInput[]
+  createMany?: Prisma.ClientCreateManyStoreInputEnvelope
+  set?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  disconnect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  delete?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  update?: Prisma.ClientUpdateWithWhereUniqueWithoutStoreInput | Prisma.ClientUpdateWithWhereUniqueWithoutStoreInput[]
+  updateMany?: Prisma.ClientUpdateManyWithWhereWithoutStoreInput | Prisma.ClientUpdateManyWithWhereWithoutStoreInput[]
+  deleteMany?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
 }
 
 export type ClientCreateNestedOneWithoutLayawaysInput = {
@@ -350,14 +432,68 @@ export type ClientUpdateOneRequiredWithoutLayawaysNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutLayawaysInput, Prisma.ClientUpdateWithoutLayawaysInput>, Prisma.ClientUncheckedUpdateWithoutLayawaysInput>
 }
 
+export type ClientCreateWithoutStoreInput = {
+  name: string
+  lastName: string
+  phone?: string | null
+  layaways?: Prisma.LayawayCreateNestedManyWithoutClientInput
+}
+
+export type ClientUncheckedCreateWithoutStoreInput = {
+  id?: number
+  name: string
+  lastName: string
+  phone?: string | null
+  layaways?: Prisma.LayawayUncheckedCreateNestedManyWithoutClientInput
+}
+
+export type ClientCreateOrConnectWithoutStoreInput = {
+  where: Prisma.ClientWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClientCreateWithoutStoreInput, Prisma.ClientUncheckedCreateWithoutStoreInput>
+}
+
+export type ClientCreateManyStoreInputEnvelope = {
+  data: Prisma.ClientCreateManyStoreInput | Prisma.ClientCreateManyStoreInput[]
+  skipDuplicates?: boolean
+}
+
+export type ClientUpsertWithWhereUniqueWithoutStoreInput = {
+  where: Prisma.ClientWhereUniqueInput
+  update: Prisma.XOR<Prisma.ClientUpdateWithoutStoreInput, Prisma.ClientUncheckedUpdateWithoutStoreInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutStoreInput, Prisma.ClientUncheckedCreateWithoutStoreInput>
+}
+
+export type ClientUpdateWithWhereUniqueWithoutStoreInput = {
+  where: Prisma.ClientWhereUniqueInput
+  data: Prisma.XOR<Prisma.ClientUpdateWithoutStoreInput, Prisma.ClientUncheckedUpdateWithoutStoreInput>
+}
+
+export type ClientUpdateManyWithWhereWithoutStoreInput = {
+  where: Prisma.ClientScalarWhereInput
+  data: Prisma.XOR<Prisma.ClientUpdateManyMutationInput, Prisma.ClientUncheckedUpdateManyWithoutStoreInput>
+}
+
+export type ClientScalarWhereInput = {
+  AND?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
+  OR?: Prisma.ClientScalarWhereInput[]
+  NOT?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
+  id?: Prisma.IntFilter<"Client"> | number
+  storeId?: Prisma.IntFilter<"Client"> | number
+  name?: Prisma.StringFilter<"Client"> | string
+  lastName?: Prisma.StringFilter<"Client"> | string
+  phone?: Prisma.StringNullableFilter<"Client"> | string | null
+}
+
 export type ClientCreateWithoutLayawaysInput = {
   name: string
   lastName: string
   phone?: string | null
+  store: Prisma.StoreCreateNestedOneWithoutClientsInput
 }
 
 export type ClientUncheckedCreateWithoutLayawaysInput = {
   id?: number
+  storeId: number
   name: string
   lastName: string
   phone?: string | null
@@ -383,9 +519,40 @@ export type ClientUpdateWithoutLayawaysInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store?: Prisma.StoreUpdateOneRequiredWithoutClientsNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutLayawaysInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  storeId?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ClientCreateManyStoreInput = {
+  id?: number
+  name: string
+  lastName: string
+  phone?: string | null
+}
+
+export type ClientUpdateWithoutStoreInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  layaways?: Prisma.LayawayUpdateManyWithoutClientNestedInput
+}
+
+export type ClientUncheckedUpdateWithoutStoreInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  layaways?: Prisma.LayawayUncheckedUpdateManyWithoutClientNestedInput
+}
+
+export type ClientUncheckedUpdateManyWithoutStoreInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -425,49 +592,63 @@ export type ClientCountOutputTypeCountLayawaysArgs<ExtArgs extends runtime.Types
 
 export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  storeId?: boolean
   name?: boolean
   lastName?: boolean
   phone?: boolean
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   layaways?: boolean | Prisma.Client$layawaysArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["client"]>
 
 export type ClientSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  storeId?: boolean
   name?: boolean
   lastName?: boolean
   phone?: boolean
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["client"]>
 
 export type ClientSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  storeId?: boolean
   name?: boolean
   lastName?: boolean
   phone?: boolean
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["client"]>
 
 export type ClientSelectScalar = {
   id?: boolean
+  storeId?: boolean
   name?: boolean
   lastName?: boolean
   phone?: boolean
 }
 
-export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "lastName" | "phone", ExtArgs["result"]["client"]>
+export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "storeId" | "name" | "lastName" | "phone", ExtArgs["result"]["client"]>
 export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   layaways?: boolean | Prisma.Client$layawaysArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type ClientIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type ClientIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type ClientIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
+}
+export type ClientIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
+}
 
 export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Client"
   objects: {
+    store: Prisma.$StorePayload<ExtArgs>
     layaways: Prisma.$LayawayPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    storeId: number
     name: string
     lastName: string
     phone: string | null
@@ -865,6 +1046,7 @@ readonly fields: ClientFieldRefs;
  */
 export interface Prisma__ClientClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  store<T extends Prisma.StoreDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StoreDefaultArgs<ExtArgs>>): Prisma.Prisma__StoreClient<runtime.Types.Result.GetResult<Prisma.$StorePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   layaways<T extends Prisma.Client$layawaysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$layawaysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LayawayPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -896,6 +1078,7 @@ export interface Prisma__ClientClient<T, Null = never, ExtArgs extends runtime.T
  */
 export interface ClientFieldRefs {
   readonly id: Prisma.FieldRef<"Client", 'Int'>
+  readonly storeId: Prisma.FieldRef<"Client", 'Int'>
   readonly name: Prisma.FieldRef<"Client", 'String'>
   readonly lastName: Prisma.FieldRef<"Client", 'String'>
   readonly phone: Prisma.FieldRef<"Client", 'String'>
@@ -1153,6 +1336,10 @@ export type ClientCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
    */
   data: Prisma.ClientCreateManyInput | Prisma.ClientCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1223,6 +1410,10 @@ export type ClientUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many Clients to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

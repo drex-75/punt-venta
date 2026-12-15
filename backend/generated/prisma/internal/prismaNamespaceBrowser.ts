@@ -51,6 +51,7 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  Store: 'Store',
   Role: 'Role',
   User: 'User',
   Category: 'Category',
@@ -78,6 +79,15 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const StoreScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt'
+} as const
+
+export type StoreScalarFieldEnum = (typeof StoreScalarFieldEnum)[keyof typeof StoreScalarFieldEnum]
+
+
 export const RoleScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -91,10 +101,12 @@ export type RoleScalarFieldEnum = (typeof RoleScalarFieldEnum)[keyof typeof Role
 export const UserScalarFieldEnum = {
   id: 'id',
   roleId: 'roleId',
+  storeId: 'storeId',
   name: 'name',
   lastName: 'lastName',
   email: 'email',
-  password: 'password'
+  password: 'password',
+  active: 'active'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -102,6 +114,7 @@ export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof User
 
 export const CategoryScalarFieldEnum = {
   id: 'id',
+  storeId: 'storeId',
   name: 'name',
   description: 'description'
 } as const
@@ -111,6 +124,7 @@ export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typ
 
 export const ProductScalarFieldEnum = {
   id: 'id',
+  storeId: 'storeId',
   categoryId: 'categoryId',
   name: 'name',
   description: 'description',
@@ -125,6 +139,7 @@ export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeo
 
 export const ClientScalarFieldEnum = {
   id: 'id',
+  storeId: 'storeId',
   name: 'name',
   lastName: 'lastName',
   phone: 'phone'
@@ -135,6 +150,7 @@ export type ClientScalarFieldEnum = (typeof ClientScalarFieldEnum)[keyof typeof 
 
 export const SaleScalarFieldEnum = {
   id: 'id',
+  storeId: 'storeId',
   userId: 'userId',
   date: 'date',
   subtotal: 'subtotal',
@@ -161,6 +177,7 @@ export type SaleDetailScalarFieldEnum = (typeof SaleDetailScalarFieldEnum)[keyof
 
 export const LayawayScalarFieldEnum = {
   id: 'id',
+  storeId: 'storeId',
   saleId: 'saleId',
   clientId: 'clientId',
   createdAt: 'createdAt',
