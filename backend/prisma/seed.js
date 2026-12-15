@@ -13,15 +13,22 @@ if (!prisma.role) {
 const puestos = [
   {
     storeName: "Puesto 1",
-    email: "encargado1@punto.com",
-    name: "Encargado",
-    lastName: "Puesto 1",
+    email: "jmartin.arriagaa@gmail.com",
+    name: "Juan Martin",
+    lastName: "Arriaga Alejos",
     password: process.env.SEED_PASSWORD_1,
+  },
+  {
+    storeName: "Puesto 1",
+    email: "edgararriagaa24@gmail.com",
+    name: "Edgar Eduardo",
+    lastName: "Arriaga Alejos",
+    password: process.env.SEED_PASSWORD_1B,
   },
   {
     storeName: "Puesto 2",
     email: "encargado2@punto.com",
-    name: "Encargado",
+    name: "Encargado 2",
     lastName: "Puesto 2",
     password: process.env.SEED_PASSWORD_2,
   },
