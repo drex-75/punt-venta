@@ -117,20 +117,17 @@ export default function POS() {
       <header className="bg-white shadow px-6 py-3 flex justify-between items-center">
         <h1 className="text-xl font-bold">Punto de venta</h1>
         <div className="flex items-center gap-4">
-          <Link to="/apartados" className="text-sm underline">Apartados
+          <span className="text-sm text-gray-600">{user.name} ({user.role})</span>
+          <Link to="/ventas" className="text-sm underline">Ventas</Link>
+          <Link to="/apartados" className="text-sm underline">Apartados</Link>
           {user.role === "admin" && (
-            
             <Link to="/catalogo" className="text-sm underline">Catálogo</Link>
             )}
-            </Link>
-
-            <Link to="/ventas" className="text-sm underline">Ventas</Link>
-          <span className="text-sm text-gray-600">{user.name} ({user.role})</span>
-          <button onClick={logout} className="text-sm bg-black text-white px-3 py-1 rounded">
-            Cerrar sesión
-          </button>
-        </div>
-      </header>
+            <button onClick={logout} className="text-sm bg-black text-white px-3 py-1 rounded">
+      Cerrar sesión
+    </button>
+  </div>
+</header>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 p-4">
         {/* Productos */}
