@@ -18,6 +18,7 @@ export default function App() {
         <Route path="/apartados" element={<RequireAuth><Layaways /></RequireAuth>} />
         <Route path="/ventas" element={<RequireAuth><Sales /></RequireAuth>} />
         <Route path="/catalogo" element={<RequireAdmin><Products /></RequireAdmin>} />
+        <Route path="/" element={<Navigate to="/tienda/puesto-1" replace />} />
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>
