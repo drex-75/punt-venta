@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { apiFetch } from "../api";
+import AnnouncementBoard from "../components/AnnouncementBoard";
 
 // Cloudinary entrega una versión pequeña y cuadrada de la imagen
 const thumb = (url) =>
@@ -92,7 +93,7 @@ export default function Tienda() {
           </Link>
         </div>
       </header>
-
+      <AnnouncementBoard slug={slug} />
       <div className="sticky top-0 z-10 bg-mist/95 backdrop-blur border-b border-night/10">
         <div className="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row gap-3 sm:items-center">
           <div className="relative flex-1">
