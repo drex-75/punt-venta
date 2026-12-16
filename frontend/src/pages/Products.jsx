@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiFetch } from "../api";
+import ImageUpload from "../components/ImageUpload";
 
 const emptyProduct = {
   id: null,
@@ -11,6 +12,7 @@ const emptyProduct = {
   sellPrice: "",
   stock: 0,
   active: true,
+  imageUrl: "",
 };
 
 export default function Products() {
@@ -56,6 +58,7 @@ export default function Products() {
       sellPrice: Number(p.sellPrice),
       stock: p.stock,
       active: p.active,
+      imageUrl: p.imageUrl || "",
     });
   }
 
@@ -71,6 +74,7 @@ export default function Products() {
       sellPrice: Number(form.sellPrice),
       stock: Number(form.stock),
       active: form.active,
+      imageUrl: form.imageUrl || null,
     };
 
     try {
@@ -124,7 +128,6 @@ export default function Products() {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 p-4">
-        {/* Formularios */}
         <div className="space-y-4">
           <form onSubmit={saveProduct} className="bg-white rounded shadow p-4 space-y-2">
             <h2 className="font-bold">{form.id ? "Editar producto" : "Nuevo producto"}</h2>
@@ -155,6 +158,11 @@ export default function Products() {
               <input type="number" min="0" value={form.stock} onChange={set("stock")} className="w-full border p-2 rounded" required />
             </label>
 
+            <ImageUpload
+              value={form.imageUrl}
+              onChange={(url) => setForm({ ...form, imageUrl: url })}
+            />
+
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} />
               Activo (visible en el punto de venta)
@@ -179,7 +187,6 @@ export default function Products() {
           </form>
         </div>
 
-        {/* Lista */}
         <section className="lg:col-span-2 bg-white rounded shadow p-4">
           <h2 className="font-bold mb-3">Productos ({products.length})</h2>
           <div className="overflow-x-auto">
