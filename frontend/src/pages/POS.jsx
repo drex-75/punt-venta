@@ -113,17 +113,17 @@ export default function POS() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <header className="bg-white shadow px-6 py-3 flex justify-between items-center">
-        <h1 className="text-xl font-bold">Punto de venta</h1>
+    <div className="min-h-screen bg-mist">
+      <header className="bg-night text-paper shadow px-6 py-3 flex justify-between items-center">
+        <div className="flex items-center gap-3"><img src="/logo.png" alt="" className="h-9 w-9 object-contain" /><h1 className="text-xl font-bold">Punto de venta</h1></div>
         <div className="flex items-center gap-4">
-          <span className="text-sm text-gray-600">{user.name} ({user.role})</span>
+          <span className="text-sm text-night/70">{user.name} ({user.role})</span>
           <Link to="/ventas" className="text-sm underline">Ventas</Link>
           <Link to="/apartados" className="text-sm underline">Apartados</Link>
           {user.role === "admin" && (
             <Link to="/catalogo" className="text-sm underline">Catálogo</Link>
             )}
-            <button onClick={logout} className="text-sm bg-black text-white px-3 py-1 rounded">
+            <button onClick={logout} className="text-sm bg-aqua text-night font-semibold px-3 py-1 rounded">
       Cerrar sesión
     </button>
   </div>
@@ -131,7 +131,7 @@ export default function POS() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 p-4">
         {/* Productos */}
-        <section className="lg:col-span-2 bg-white rounded shadow p-4">
+        <section className="lg:col-span-2 bg-paper rounded shadow p-4">
           <input
             type="text"
             placeholder="Buscar producto..."
@@ -148,23 +148,23 @@ export default function POS() {
                 className="border rounded p-3 text-left hover:bg-gray-50 disabled:opacity-40"
               >
                 <div className="font-semibold">{p.name}</div>
-                <div className="text-sm text-gray-500">{p.category?.name}</div>
+                <div className="text-sm text-night/60">{p.category?.name}</div>
                 <div className="mt-2 font-bold">${Number(p.sellPrice).toFixed(2)}</div>
-                <div className="text-xs text-gray-500">Stock: {p.stock}</div>
+                <div className="text-xs text-night/60">Stock: {p.stock}</div>
               </button>
             ))}
             {filtered.length === 0 && (
-              <p className="text-gray-500 col-span-full">No hay productos que coincidan.</p>
+              <p className="text-night/60 col-span-full">No hay productos que coincidan.</p>
             )}
           </div>
         </section>
 
         {/* Carrito */}
-        <section className="bg-white rounded shadow p-4 flex flex-col">
+        <section className="bg-paper rounded shadow p-4 flex flex-col">
           <h2 className="text-lg font-bold mb-3">Carrito</h2>
 
           {cart.length === 0 ? (
-            <p className="text-gray-500 text-sm">Agrega productos para comenzar.</p>
+            <p className="text-night/60 text-sm">Agrega productos para comenzar.</p>
           ) : (
             <ul className="space-y-2 mb-4">
               {cart.map((i) => (

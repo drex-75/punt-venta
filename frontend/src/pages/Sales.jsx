@@ -55,15 +55,15 @@ export default function Sales() {
   const s = data.summary;
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <header className="bg-white shadow px-6 py-3 flex justify-between items-center">
-        <h1 className="text-xl font-bold">Historial de ventas</h1>
+    <div className="min-h-screen bg-mist">
+      <header className="bg-night text-paper shadow px-6 py-3 flex justify-between items-center">
+        <div className="flex items-center gap-3"><img src="/logo.png" alt="" className="h-9 w-9 object-contain" /><h1 className="text-xl font-bold">Historial de ventas</h1></div>
         <Link to="/pos" className="text-sm underline">Volver al punto de venta</Link>
       </header>
 
       <div className="p-4 space-y-4">
         {/* Filtros */}
-        <section className="bg-white rounded shadow p-4 flex flex-wrap items-end gap-3">
+        <section className="bg-paper rounded shadow p-4 flex flex-wrap items-end gap-3">
           <label className="text-sm">
             Desde
             <input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} className="block border p-2 rounded" />
@@ -81,7 +81,7 @@ export default function Sales() {
               <option value="cancelled">Canceladas</option>
             </select>
           </label>
-          <button onClick={load} disabled={loading} className="bg-black text-white px-4 py-2 rounded disabled:opacity-40">
+          <button onClick={load} disabled={loading} className="bg-night text-aqua px-4 py-2 rounded disabled:opacity-40">
             {loading ? "Buscando..." : "Buscar"}
           </button>
           <button onClick={() => { setToday(); }} className="border px-4 py-2 rounded">
@@ -94,23 +94,23 @@ export default function Sales() {
         {/* Resumen */}
         {s && (
           <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <div className="bg-white rounded shadow p-4">
-              <div className="text-xs text-gray-500">Ventas completadas</div>
+            <div className="bg-paper rounded shadow p-4">
+              <div className="text-xs text-night/60">Ventas completadas</div>
               <div className="text-xl font-bold">{s.completedCount}</div>
               <div className="text-sm">{money(s.completedTotal)}</div>
             </div>
-            <div className="bg-white rounded shadow p-4">
-              <div className="text-xs text-gray-500">Apartados pendientes</div>
+            <div className="bg-paper rounded shadow p-4">
+              <div className="text-xs text-night/60">Apartados pendientes</div>
               <div className="text-xl font-bold">{s.layawayCount}</div>
               <div className="text-sm">{money(s.layawayTotal)}</div>
             </div>
-            <div className="bg-white rounded shadow p-4">
-              <div className="text-xs text-gray-500">Canceladas</div>
+            <div className="bg-paper rounded shadow p-4">
+              <div className="text-xs text-night/60">Canceladas</div>
               <div className="text-xl font-bold">{s.cancelledCount}</div>
             </div>
-            <div className="bg-white rounded shadow p-4">
-              <div className="text-xs text-gray-500">Por método (completadas)</div>
-              {Object.keys(s.byMethod).length === 0 && <div className="text-sm text-gray-500">Sin datos</div>}
+            <div className="bg-paper rounded shadow p-4">
+              <div className="text-xs text-night/60">Por método (completadas)</div>
+              {Object.keys(s.byMethod).length === 0 && <div className="text-sm text-night/60">Sin datos</div>}
               {Object.entries(s.byMethod).map(([m, t]) => (
                 <div key={m} className="text-sm flex justify-between">
                   <span className="capitalize">{m}</span>
@@ -122,9 +122,9 @@ export default function Sales() {
         )}
 
         {/* Tabla */}
-        <section className="bg-white rounded shadow p-4 overflow-x-auto">
+        <section className="bg-paper rounded shadow p-4 overflow-x-auto">
           {data.sales.length === 0 && !loading && (
-            <p className="text-gray-500 text-sm">No hay ventas en este rango.</p>
+            <p className="text-night/60 text-sm">No hay ventas en este rango.</p>
           )}
 
           {data.sales.length > 0 && (
@@ -170,7 +170,7 @@ export default function Sales() {
                               </li>
                             ))}
                           </ul>
-                          <div className="mt-2 text-gray-600 space-y-1">
+                          <div className="mt-2 text-night/70 space-y-1">
                             <div className="flex justify-between">
                               <span>Descuento</span>
                               <span>{money(sale.discount)}</span>
@@ -191,7 +191,7 @@ export default function Sales() {
             </table>
           )}
           {data.sales.length >= 300 && (
-            <p className="text-xs text-gray-500 mt-2">Se muestran las 300 ventas más recientes. Acota el rango de fechas para ver más.</p>
+            <p className="text-xs text-night/60 mt-2">Se muestran las 300 ventas más recientes. Acota el rango de fechas para ver más.</p>
           )}
         </section>
       </div>

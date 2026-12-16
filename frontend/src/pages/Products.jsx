@@ -115,9 +115,9 @@ export default function Products() {
   const set = (field) => (e) => setForm({ ...form, [field]: e.target.value });
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <header className="bg-white shadow px-6 py-3 flex justify-between items-center">
-        <h1 className="text-xl font-bold">Catálogo</h1>
+    <div className="min-h-screen bg-mist">
+      <header className="bg-night text-paper shadow px-6 py-3 flex justify-between items-center">
+        <div className="flex items-center gap-3"><img src="/logo.png" alt="" className="h-9 w-9 object-contain" /><h1 className="text-xl font-bold">Catálogo</h1></div>
         <Link to="/pos" className="text-sm underline">Volver al punto de venta</Link>
       </header>
 
@@ -129,7 +129,7 @@ export default function Products() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 p-4">
         <div className="space-y-4">
-          <form onSubmit={saveProduct} className="bg-white rounded shadow p-4 space-y-2">
+          <form onSubmit={saveProduct} className="bg-paper rounded shadow p-4 space-y-2">
             <h2 className="font-bold">{form.id ? "Editar producto" : "Nuevo producto"}</h2>
 
             <select value={form.categoryId} onChange={set("categoryId")} className="w-full border p-2 rounded" required>
@@ -169,7 +169,7 @@ export default function Products() {
             </label>
 
             <div className="flex gap-2">
-              <button className="flex-1 bg-black text-white py-2 rounded">
+              <button className="flex-1 bg-night text-aqua py-2 rounded">
                 {form.id ? "Guardar cambios" : "Crear producto"}
               </button>
               {form.id && (
@@ -180,14 +180,14 @@ export default function Products() {
             </div>
           </form>
 
-          <form onSubmit={createCategory} className="bg-white rounded shadow p-4 space-y-2">
+          <form onSubmit={createCategory} className="bg-paper rounded shadow p-4 space-y-2">
             <h2 className="font-bold">Nueva categoría</h2>
             <input placeholder="Nombre" value={newCategory.name} onChange={(e) => setNewCategory({ ...newCategory, name: e.target.value })} className="w-full border p-2 rounded" required />
             <button className="w-full border py-2 rounded">Guardar categoría</button>
           </form>
         </div>
 
-        <section className="lg:col-span-2 bg-white rounded shadow p-4">
+        <section className="lg:col-span-2 bg-paper rounded shadow p-4">
           <h2 className="font-bold mb-3">Productos ({products.length})</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

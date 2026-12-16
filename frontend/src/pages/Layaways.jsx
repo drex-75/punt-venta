@@ -156,9 +156,9 @@ export default function Layaways() {
   const productName = (id) => products.find((p) => p.id === id)?.name || `Producto ${id}`;
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <header className="bg-white shadow px-6 py-3 flex justify-between items-center">
-        <h1 className="text-xl font-bold">Apartados</h1>
+    <div className="min-h-screen bg-mist">
+      <header className="bg-night text-paper shadow px-6 py-3 flex justify-between items-center">
+        <div className="flex items-center gap-3"><img src="/logo.png" alt="" className="h-9 w-9 object-contain" /><h1 className="text-xl font-bold">Apartados</h1></div>
         <Link to="/pos" className="text-sm underline">Volver al punto de venta</Link>
       </header>
 
@@ -171,25 +171,25 @@ export default function Layaways() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 p-4">
         {/* Columna izquierda: lista y formularios */}
         <div className="space-y-4">
-          <section className="bg-white rounded shadow p-4">
+          <section className="bg-paper rounded shadow p-4">
             <h2 className="font-bold mb-3">Pendientes</h2>
-            {layaways.length === 0 && <p className="text-sm text-gray-500">No hay apartados pendientes.</p>}
+            {layaways.length === 0 && <p className="text-sm text-night/60">No hay apartados pendientes.</p>}
             <ul className="space-y-2">
               {layaways.map((l) => (
                 <li key={l.id}>
                   <button
                     onClick={() => { setSelected(l); setAmount(""); }}
-                    className={`w-full text-left border rounded p-2 hover:bg-gray-50 ${selected?.id === l.id ? "border-black" : ""}`}
+                    className={`w-full text-left border rounded p-2 hover:bg-gray-50 ${selected?.id === l.id ? "border-night" : ""}`}
                   >
                     <div className="font-semibold">#{l.id} {l.client.name} {l.client.lastName}</div>
-                    <div className="text-sm text-gray-600">Saldo: {money(l.outstandingBalance)}</div>
+                    <div className="text-sm text-night/70">Saldo: {money(l.outstandingBalance)}</div>
                   </button>
                 </li>
               ))}
             </ul>
           </section>
 
-          <section className="bg-white rounded shadow p-4 space-y-3">
+          <section className="bg-paper rounded shadow p-4 space-y-3">
             <h2 className="font-bold">Nuevo apartado</h2>
 
             <select value={clientId} onChange={(e) => setClientId(e.target.value)} className="w-full border p-2 rounded">
@@ -235,13 +235,13 @@ export default function Layaways() {
             <button
               onClick={createLayaway}
               disabled={!clientId || items.length === 0}
-              className="w-full bg-black text-white py-2 rounded disabled:opacity-40"
+              className="w-full bg-night text-aqua py-2 rounded disabled:opacity-40"
             >
               Crear apartado
             </button>
           </section>
 
-          <form onSubmit={createClient} className="bg-white rounded shadow p-4 space-y-2">
+          <form onSubmit={createClient} className="bg-paper rounded shadow p-4 space-y-2">
             <h2 className="font-bold">Cliente nuevo</h2>
             <input placeholder="Nombre" value={newClient.name} onChange={(e) => setNewClient({ ...newClient, name: e.target.value })} className="w-full border p-2 rounded" required />
             <input placeholder="Apellido" value={newClient.lastName} onChange={(e) => setNewClient({ ...newClient, lastName: e.target.value })} className="w-full border p-2 rounded" required />
@@ -251,20 +251,20 @@ export default function Layaways() {
         </div>
 
         {/* Columna derecha: detalle */}
-        <section className="lg:col-span-2 bg-white rounded shadow p-4">
+        <section className="lg:col-span-2 bg-paper rounded shadow p-4">
           {!selected ? (
-            <p className="text-gray-500">Selecciona un apartado de la lista para ver su detalle.</p>
+            <p className="text-night/60">Selecciona un apartado de la lista para ver su detalle.</p>
           ) : (
             <div className="space-y-4">
               <div className="flex justify-between items-start">
                 <div>
                   <h2 className="text-lg font-bold">Apartado #{selected.id}</h2>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-night/70">
                     {selected.client.name} {selected.client.lastName}
                     {selected.client.phone && ` · ${selected.client.phone}`}
                   </p>
                   {selected.deadline && (
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-night/70">
                       Fecha límite: {new Date(selected.deadline).toLocaleDateString()}
                     </p>
                   )}
@@ -288,17 +288,17 @@ export default function Layaways() {
 
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="border rounded p-2">
-                  <div className="text-xs text-gray-500">Total</div>
+                  <div className="text-xs text-night/60">Total</div>
                   <div className="font-bold">{money(selected.sale.total)}</div>
                 </div>
                 <div className="border rounded p-2">
-                  <div className="text-xs text-gray-500">Abonado</div>
+                  <div className="text-xs text-night/60">Abonado</div>
                   <div className="font-bold">
                     {money(Number(selected.sale.total) - Number(selected.outstandingBalance))}
                   </div>
                 </div>
                 <div className="border rounded p-2">
-                  <div className="text-xs text-gray-500">Saldo</div>
+                  <div className="text-xs text-night/60">Saldo</div>
                   <div className="font-bold">{money(selected.outstandingBalance)}</div>
                 </div>
               </div>
@@ -306,7 +306,7 @@ export default function Layaways() {
               <div>
                 <h3 className="font-semibold mb-1">Abonos</h3>
                 {selected.payments.length === 0 ? (
-                  <p className="text-sm text-gray-500">Sin abonos todavía.</p>
+                  <p className="text-sm text-night/60">Sin abonos todavía.</p>
                 ) : (
                   <ul className="text-sm space-y-1">
                     {selected.payments.map((p) => (
