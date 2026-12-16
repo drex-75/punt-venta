@@ -18,6 +18,7 @@ model Store {
   clients    Client[]
   sales      Sale[]
   layaways   Layaway[]
+  announcements Announcement[]
   @@map("stores")
 }
 
@@ -136,4 +137,18 @@ model Payment {
   amount        Decimal  @db.Decimal(10, 2)
   paymentMethod String
   @@map("payments")
+}
+
+model Announcement {
+  id        Int      @id @default(autoincrement())
+  storeId   Int
+  store     Store    @relation(fields: [storeId], references: [id])
+  title     String
+  body      String
+  active    Boolean  @default(true)
+  startsAt  DateTime
+  endsAt    DateTime
+  createdAt DateTime @default(now())
+  @@index([storeId, active, endsAt])
+  @@map("announcements")
 }
