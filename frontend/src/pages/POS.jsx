@@ -123,6 +123,9 @@ export default function POS() {
           {user.role === "admin" && (
             <Link to="/catalogo" className="text-sm underline">Catálogo</Link>
             )}
+          {user.role === "admin" && (
+            <Link to="/anuncios" className="text-sm underline">Anuncios</Link>
+            )}
             <button onClick={logout} className="text-sm bg-aqua text-night font-semibold px-3 py-1 rounded">
       Cerrar sesión
     </button>
