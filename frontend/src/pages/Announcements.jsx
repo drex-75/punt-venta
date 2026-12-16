@@ -119,6 +119,12 @@ export default function Announcements() {
 
   const set = (field) => (e) => setForm({ ...form, [field]: e.target.value });
 
+  // Anuncio activo y vigente en este momento (el más reciente primero)
+  const ahora = new Date();
+  const destacado = items.find(
+    (a) => a.active && new Date(a.startsAt) <= ahora && new Date(a.endsAt) >= ahora
+  );
+
   const input =
     "w-full rounded-lg border border-night/15 bg-paper px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-aqua focus:border-aqua";
 
@@ -204,6 +210,23 @@ export default function Announcements() {
         </form>
 
         <section className="lg:col-span-2 bg-paper rounded-2xl shadow p-4">
+          {destacado && (
+            <div className="mb-4 rounded-xl bg-mist p-5">
+              <div className="flex items-center gap-2">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-aqua opacity-75" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-aqua" />
+                </span>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-night/60 font-semibold">
+                  Vigente ahora
+                </p>
+              </div>
+              <h3 className="text-lg font-bold mt-2">{destacado.title}</h3>
+              <p className="text-sm text-night/70 mt-1">{destacado.body}</p>
+              <p className="text-xs text-night/50 mt-3">Hasta el {fmt(destacado.endsAt)}</p>
+            </div>
+          )}
+
           <h2 className="font-bold mb-3">Todos los anuncios ({items.length})</h2>
 
           {items.length === 0 && (
