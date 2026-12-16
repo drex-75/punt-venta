@@ -8,6 +8,7 @@ import productRoutes from "./routes/products.js";
 import saleRoutes from "./routes/sales.js";
 import clientRoutes from "./routes/clients.js";
 import layawayRoutes from "./routes/layaways.js";
+import publicRoutes from "./routes/public.js";
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.get("/api/health", (req, res) => res.json({ ok: true }));
 app.use("/api/auth", authRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/products", productRoutes);
+app.use("/api/public", publicRoutes);
 app.use("/api/sales", saleRoutes);
 app.use("/api/clients", clientRoutes);
 app.use("/api/layaways", layawayRoutes);
