@@ -28,4 +28,28 @@ router.get("/stores/:slug/products", async (req, res) => {
   });
 });
 
+// Anuncios vigentes de un puesto: activos, dentro de fecha, los más recientes primero
+router.get("/stores/:slug/announcements", async (req, res) => {
+  const store = await prisma.store.findUnique({
+    where: { slug: req.params.slug },
+    select: { id: true },
+  });
+  if (!store) return res.status(404).json({ error: "Puesto no encontrado" });
+
+  const now = new Date();
+  const announcements = await prisma.announcement.findMany({
+    where: {
+      storeId: store.id,
+      active: true,
+      startsAt: { lte: now },
+      endsAt: { gte: now },
+    },
+    orderBy: { createdAt: "desc" },
+    take: 5,
+    select: { id: true, title: true, body: true, endsAt: true },
+  });
+
+  res.json({ announcements });
+});
+
 export default router;
