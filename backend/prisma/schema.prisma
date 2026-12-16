@@ -10,6 +10,7 @@ datasource db {
 model Store {
   id         Int        @id @default(autoincrement())
   name       String
+  slug String? @unique
   createdAt  DateTime   @default(now())
   users      User[]
   categories Category[]
@@ -65,6 +66,7 @@ model Product {
   purchasePrice Decimal      @db.Decimal(10, 2)
   sellPrice     Decimal      @db.Decimal(10, 2)
   stock         Int          @default(0)
+  imageUrl String?
   active        Boolean      @default(true)
   saleDetails   SaleDetail[]
   @@map("products")
